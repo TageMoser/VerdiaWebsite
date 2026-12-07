@@ -187,8 +187,8 @@ export function SeatDemo() {
   const status = overdue
     ? { text: 'Tid for forflytning', cls: 'bg-[#FBE9E5] text-[#B4412F]', bar: 'bg-[#D64E3F]' }
     : since >= INTERVAL_MIN * 0.75
-      ? { text: 'Nærmer seg intervallet', cls: 'bg-[#FDF3DC] text-[#93650F]', bar: 'bg-[#E7BB52]' }
-      : { text: 'Innenfor intervallet', cls: 'bg-brand-soft text-brand-strong', bar: 'bg-brand' }
+      ? { text: 'Nærmer seg planlagt tid', cls: 'bg-[#FDF3DC] text-[#93650F]', bar: 'bg-[#E7BB52]' }
+      : { text: 'Innenfor planen', cls: 'bg-brand-soft text-brand-strong', bar: 'bg-brand' }
 
   return (
     <div className="relative rounded-[2rem] bg-white p-5 shadow-[0_30px_80px_-30px_rgb(20_40_50/0.35)] ring-1 ring-black/5 sm:p-6">
@@ -223,7 +223,7 @@ export function SeatDemo() {
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/5">
               <div className={`h-full rounded-full transition-all duration-700 ${status.bar}`} style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-2 text-[11px] text-muted-foreground">Intervall satt av personalet: 2 t</p>
+            <p className="mt-2 text-[11px] text-muted-foreground">Plan satt av sykepleier: hver 2. time</p>
           </div>
           <div className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${status.cls}`}>{status.text}</div>
           <div className="rounded-2xl bg-background p-4">

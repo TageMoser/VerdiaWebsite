@@ -54,7 +54,7 @@ export function StaffOverview() {
           )
         })}
       </ul>
-      <p className="pt-2 text-center text-[11px] text-muted-foreground">Illustrasjon med simulerte data · Intervall satt av personalet: 2 t</p>
+      <p className="pt-2 text-center text-[11px] text-muted-foreground">Illustrasjon med simulerte data · Plan satt av sykepleier: hver 2. time</p>
     </div>
   )
 }

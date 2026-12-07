@@ -14,7 +14,7 @@ const steps = [
   {
     icon: Bell,
     title: 'Varsle',
-    text: 'Når en bruker har sittet lenger enn intervallet dere har satt, får personalet beskjed på skjerm eller telefon.',
+    text: 'Matten minner personalet om forflytning etter planen sykepleieren har satt for hver bruker, på skjerm eller telefon.',
   },
   {
     icon: ClipboardCheck,
@@ -68,7 +68,7 @@ const faq = [
   ],
   [
     'Er dette medisinsk utstyr?',
-    'Verdan Medical forbereder CE-merking etter EU MDR. Produktet er under utvikling og brukes foreløpig i pilotprosjekter. Løsningen stiller ikke diagnose, og den erstatter ikke faglig vurdering. Det er personalet som bestemmer intervallene og når brukeren skal flyttes.',
+    'Verdan Medical forbereder CE-merking etter EU MDR. Produktet er under utvikling og brukes foreløpig i pilotprosjekter. Løsningen stiller ikke diagnose, og den erstatter ikke faglig vurdering. Det er sykepleieren som setter forflytningsplanen, og personalet som bestemmer når brukeren skal flyttes.',
   ],
   [
     'Må vi ta i bruk et nytt system?',
@@ -105,7 +105,7 @@ export default function Page() {
                 Forflytning til rett tid. <span className="text-brand">Dokumentert automatisk.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
-                En sensormatte tynnere enn 5 mm legges på puten brukeren allerede har. Personalet ser trykket og tiden siden siste forflytning, får varsel når det er på tide, og hver forflytning logges av seg selv.
+                En sensormatte tynnere enn 5 mm legges på puten brukeren allerede har. Personalet ser trykket og tiden siden siste forflytning, får en påminnelse etter planen dere har satt, og hver forflytning logges av seg selv.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:bg-brand-strong">
@@ -140,7 +140,7 @@ export default function Page() {
               <Eyebrow>Slik virker det</Eyebrow>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                Personalet har ansvaret for forflytning. Matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
+                Matten støtter rutinene for forflytning. Personalet har ansvaret og følger planen sykepleieren har satt, matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
               </p>
             </div>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -202,12 +202,12 @@ export default function Page() {
               <Eyebrow>For personalet</Eyebrow>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Én oversikt over hvem som snart skal flyttes</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                Se tid siden forflytning for alle brukerne på avdelingen samtidig. Dere bestemmer intervallet, per avdeling eller per bruker.
+                Se trykkfordeling og tid i samme stilling for alle brukerne på avdelingen samtidig. Sykepleieren setter forflytningsplanen for hver bruker.
               </p>
               <ul className="mt-8 flex flex-col gap-5">
                 {[
                   [Timer, 'Tid og stilling i sanntid', 'Hvor lenge hver bruker har sittet, og i hvilken stilling.'],
-                  [Bell, 'Varsel når intervallet er nådd', 'På skjerm eller telefon, eller gjennom pasientvarslingen dere har.'],
+                  [Bell, 'Påminnelse etter planen', 'På skjerm eller telefon, eller gjennom pasientvarslingen dere har.'],
                   [ClipboardCheck, 'Logg uten ekstra klikk', 'Hver forflytning registreres med tidspunkt, med sporbarhet på endringer.'],
                 ].map(([Icon, t, d]) => {
                   const I = Icon as typeof Timer

@@ -64,7 +64,7 @@ const pilot = [
 const faq = [
   [
     'Merker brukeren matten?',
-    'Målet er at den ikke skal merkes. Matten er under 5 mm og legges oppå puten eller madrassen brukeren allerede har. Tidlige tester ved en ryggmargsskadeavdeling tyder på at den ikke svekker trykkavlastende puter, og dette skal bekreftes med data fra pilotene.',
+    'Målet er at den ikke skal merkes. Matten er under 5 mm og legges oppå puten eller madrassen brukeren allerede har. Hvordan matten påvirker komfort og trykkavlastende puter, måler vi nå og følger opp systematisk i hver pilot.',
   ],
   [
     'Er dette medisinsk utstyr?',

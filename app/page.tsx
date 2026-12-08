@@ -1,74 +1,348 @@
 import Image from 'next/image'
+import { ArrowRight, Bell, ClipboardCheck, Feather, HardDrive, Layers, Lock, Network, Plug, ShieldCheck, Timer, Users } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { SeatDemo } from '@/components/seat-demo'
+import { StaffOverview } from '@/components/staff-overview'
+
+const steps = [
+  {
+    icon: Layers,
+    title: 'Måle',
+    text: 'Matten registrerer trykket i setet kontinuerlig, med 400 målepunkter. Personalet ser trykkbildet og tiden siden siste forflytning.',
+  },
+  {
+    icon: Bell,
+    title: 'Varsle',
+    text: 'Matten minner personalet om forflytning etter planen sykepleieren har satt for hver bruker, på skjerm eller telefon.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Logge',
+    text: 'Forflytninger registreres automatisk. Dokumentasjonen skal inn i systemene dere allerede bruker, ikke i et nytt system.',
+  },
+]
 
 const layers = [
   ['Toppstoff', 'Pustende tekstil, RoHS'],
   ['Y-elektroder', '20 ledende baner'],
-  ['Sensorfilm', '0,8–200 kPa, ±15 %'],
+  ['Sensorfilm', '0,8–200 kPa'],
   ['X-elektroder', '400 målepunkter'],
   ['Bunnstoff', 'Limt eller sydd'],
 ]
 
-const dashboardFeatures = [
-  ['Varsler til skjerm og telefon', 'Personalet får beskjed når noen trenger avlastning.'],
-  ['Sanntidsindikatorer', 'Status og tid i samme stilling for hver bruker.'],
-  ['Romlig trykkart', 'Viser hvor trykket bygger seg opp, med grovt vektestimat.'],
-  ['Tilpassbare risikoindekser', 'Egne terskler per enhet eller per bruker.'],
-  ['Opptak og avspilling', 'Se tidligere hendelser på nytt.'],
-  ['Lett og avansert modus', 'Lett for elever og helsearbeidere, avansert for analytikere.'],
+const privacy = [
+  {
+    icon: HardDrive,
+    title: 'Data blir på deres nettverk',
+    text: 'I pilotoppsettet lagres målingene lokalt. Ingenting sendes til skytjenester.',
+  },
+  {
+    icon: Lock,
+    title: 'Minst mulig personopplysninger',
+    text: 'Vi samler bare det som trengs for formålet, og går gjennom hvert datafelt sammen med dere.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'DPIA og databehandleravtale',
+    text: 'Vi utarbeider vurdering av personvernkonsekvenser og databehandleravtale sammen med hver kommune, i dialog med IT-ansvarlig og personvernombud.',
+  },
+  {
+    icon: Network,
+    title: 'Tre oppkoblingsvalg',
+    text: 'Kabel direkte til PC, trådløs tilkobling i rommet, eller én lokal hub for hele avdelingen.',
+  },
 ]
 
-function FeatureCard({
-  id,
-  title,
-  image,
-  alt,
-  children,
-}: {
-  id: string
-  title: string
-  image: string
-  alt: string
-  children: React.ReactNode
-}) {
-  return (
-    <article id={id} className="feature-card group rounded-3xl bg-white p-6 shadow-sm ring-1 ring-border/70 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-brand/40 md:p-10">
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{id === 'produkt' ? 'Oppbygning' : 'Dashbord'}</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">{title}</h2>
-          <div className="feature-card-details mt-7">{children}</div>
-        </div>
-        <div className="overflow-hidden rounded-2xl bg-background p-4 ring-1 ring-border/70">
-          <Image src={image} alt={alt} width={1200} height={900} className="h-auto w-full object-contain transition duration-500 group-hover:scale-[1.03]" />
-        </div>
-      </div>
-    </article>
-  )
+const pilot = [
+  ['Oppstartsdag', 'Montering, oppkobling, avtaler og gjennomgang av datasikkerhet sammen med dere.'],
+  ['Rutinene først', 'De første ukene lærer vi avdelingens rutiner. Personalet jobber som før.'],
+  ['Omtrent en time i uka', 'Kort oppfølging med fagsykepleier. Piloten skal ikke ta ekstra tid i daglig drift.'],
+  ['Felles evaluering', 'Vi ser på varsler, dokumentasjon, komfort og personalets erfaringer sammen.'],
+]
+
+const faq = [
+  [
+    'Merker brukeren matten?',
+    'Målet er at den ikke skal merkes. Matten er under 5 mm og legges oppå puten eller madrassen brukeren allerede har. Hvordan matten påvirker komfort og trykkavlastende puter, måler vi nå og følger opp systematisk i hver pilot.',
+  ],
+  [
+    'Er dette medisinsk utstyr?',
+    'Verdan Medical forbereder CE-merking etter EU MDR. Produktet er under utvikling og brukes foreløpig i pilotprosjekter. Løsningen stiller ikke diagnose, og den erstatter ikke faglig vurdering. Det er sykepleieren som setter forflytningsplanen, og personalet som bestemmer når brukeren skal flyttes.',
+  ],
+  [
+    'Må vi ta i bruk et nytt system?',
+    'Nei, målet er det motsatte. Varsler og logg skal inn i systemene dere har fra før, for eksempel pasientvarsling via velferdsteknologisk knutepunkt. Hvordan dette gjøres hos dere, avklarer vi i piloten.',
+  ],
+  [
+    'Hvor lagres dataene?',
+    'Lokalt på kommunens eget nettverk. I pilotoppsettet sendes ingenting til skyen. Vi går gjennom oppsettet med IT-ansvarlig og personvernombud før oppstart.',
+  ],
+  [
+    'Hvilke stoler passer den til?',
+    'Matten er laget for standard rullestoler og komfortstoler, og kan også brukes i seng. Den monteres på utstyret dere allerede har.',
+  ],
+]
+
+function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return <p className={`text-sm font-semibold uppercase tracking-[0.2em] ${light ? 'text-[oklch(0.78_0.09_170)]' : 'text-brand'}`}>{children}</p>
 }
 
 export default function Page() {
-  return <div id="top" className="min-h-screen bg-background"><SiteHeader /><main>
-    <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-10 lg:py-28">
-      <div><p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand">Verdan Medical</p><h1 className="max-w-2xl text-5xl font-semibold tracking-tight text-foreground md:text-7xl">Få kontroll over trykksår <span className="text-brand">før de oppstår.</span></h1><p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">En tynn sensormatte i setet viser hvor trykket bygger seg opp, varsler personalet i tide og dokumenterer avlastningen automatisk.</p><div className="mt-12 grid gap-7 sm:grid-cols-3">{[['1','Måle','Kontinuerlig trykkart av setet, under 5 mm tynt.'],['2','Varsle','Personalet får beskjed når et område har vært belastet for lenge.'],['3','Dokumentere','Hver avlastning registreres automatisk.']].map(([n,t,d]) => <div key={n}><span className="text-4xl font-semibold text-brand">{n}</span><h2 className="mt-3 font-semibold">{t}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{d}</p></div>)}</div><a href="mailto:hello@verdanmedical.com" className="mt-10 inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-strong">Be om en demo</a></div>
-      <Image src="/images/wheelchair-hero.png" alt="Rullestol med Verdan Medical sensormatte" width={1000} height={1000} className="hidden w-full rounded-3xl object-contain md:block" priority />
-    </section>
+  return (
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        {/* Hero */}
+        <section className="relative overflow-hidden">
+          <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-28 lg:pt-24">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-muted-foreground ring-1 ring-black/5">
+                <span className="size-1.5 rounded-full bg-brand" /> Pilotprosjekter i norske kommuner
+              </span>
+              <h1 className="mt-6 max-w-2xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+                Forflytning til rett tid. <span className="text-brand">Dokumentert automatisk.</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
+                En sensormatte tynnere enn 5 mm legges på puten brukeren allerede har. Personalet ser trykket og tiden siden siste forflytning, får en påminnelse etter planen dere har satt, og hver forflytning logges av seg selv.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:bg-brand-strong">
+                  Bli med i en pilot <ArrowRight className="size-4" />
+                </a>
+                <a href="#slik-virker-det" className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 font-semibold text-foreground ring-1 ring-black/10 transition hover:bg-white">
+                  Slik virker det
+                </a>
+              </div>
+              <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-6">
+                {[
+                  ['< 5 mm', 'tynn matte'],
+                  ['400', 'målepunkter'],
+                  ['Lokalt', 'ingen sky'],
+                ].map(([v, l]) => (
+                  <div key={l}>
+                    <dt className="sr-only">{l}</dt>
+                    <dd className="text-2xl font-semibold tracking-tight">{v}</dd>
+                    <dd className="text-sm text-muted-foreground">{l}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <SeatDemo />
+          </div>
+        </section>
 
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-      <div className="flex flex-col gap-8">
-        <FeatureCard id="produkt" title="En tekstilsensor i fem lag i en setepute, på stolene dere allerede har" image="/images/layers-iso.png" alt="Eksplodert visning av Verdan Medical sensorteknologi og rullestol">
-          <ol className="flex flex-col gap-4">{layers.map(([title, description], index) => <li key={title} className={index === 2 ? 'rounded-xl bg-background p-4 ring-1 ring-brand/20' : 'flex gap-4'}><span className="font-semibold text-brand">{index + 1}</span><span><strong className="font-semibold">{title}</strong><br /><span className="text-sm text-muted-foreground">{description}</span></span></li>)}</ol><p className="mt-6 font-semibold text-brand">Montert: under 5 mm</p><p className="mt-1 text-sm text-muted-foreground">Brukes på: standard rullestol</p>
-        </FeatureCard>
+        {/* How it works */}
+        <section id="slik-virker-det" className="border-y border-black/5 bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+            <div className="max-w-2xl">
+              <Eyebrow>Slik virker det</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Matten støtter rutinene for forflytning. Personalet har ansvaret og følger planen sykepleieren har satt, matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
+              </p>
+            </div>
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {steps.map(({ icon: Icon, title, text }, i) => (
+                <article key={title} className="relative rounded-3xl bg-background p-8 ring-1 ring-black/5">
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
+                      <Icon className="size-6" />
+                    </span>
+                    <span className="text-sm font-semibold tabular-nums text-muted-foreground">0{i + 1}</span>
+                  </div>
+                  <h3 className="mt-8 text-2xl font-semibold tracking-tight">{title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <FeatureCard id="dashbord" title="Ett oversiktlig dashbord som viser hvem som trenger avlastning, og hvor" image="/images/dashboard.png" alt="Skjermbilde av Verdan Medical dashbord">
-          <div className="grid gap-4">{dashboardFeatures.map(([title, description]) => <div key={title} className="border-b border-border pb-4"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{description}</p></div>)}</div><div className="mt-6 grid gap-3 sm:grid-cols-2">{[['Nettleser-dashbord','Ingen installasjon'],['Sporbarhetslogg','Hvem gjorde hva, og når'],['PIN-beskyttelse','På alle endringer og kvitteringer'],['Selvdiagnose','Varsler ved defekt sensor']].map(([title, description]) => <div key={title}><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{description}</p></div>)}</div>
-        </FeatureCard>
-      </div>
+        {/* Product */}
+        <section id="produkt" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+            <div>
+              <Eyebrow>Produktet</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, på stolene dere allerede har</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Matten legges oppå eksisterende rullestolpute eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
+              </p>
+              <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
+                {layers.map(([title, d], i) => (
+                  <li key={title} className="flex items-baseline gap-5 py-4">
+                    <span className="w-6 text-sm font-semibold tabular-nums text-brand">{i + 1}</span>
+                    <span className="flex-1 font-semibold">{title}</span>
+                    <span className="text-right text-sm text-muted-foreground">{d}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 flex flex-wrap gap-3 text-sm">
+                {['Montert høyde under 5 mm', 'Rullestol, komfortstol og seng', 'Selvtest varsler ved sensorfeil'].map((t) => (
+                  <span key={t} className="rounded-full bg-white px-4 py-2 font-medium ring-1 ring-black/5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-[2rem] bg-white p-6 ring-1 ring-black/5">
+              <Image src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1159} className="h-auto w-full" />
+            </div>
+          </div>
+        </section>
 
-      <div className="mt-20 grid gap-12 md:grid-cols-2"><div><h2 className="text-2xl font-semibold">Hva endres</h2><div className="mt-6 flex flex-col gap-4 text-muted-foreground"><p><strong className="text-foreground">Brukere:</strong> avlastes når vevet trenger det, ikke etter fast klokke.</p><p><strong className="text-foreground">Personale:</strong> sanntidskart, prioriterte varsler, automatisk logging.</p><p><strong className="text-foreground">Ledere:</strong> oversikt over enheten og full sporbarhet.</p><p><strong className="text-foreground">Innkjøp:</strong> tillegg til eksisterende stoler, driftsmodell.</p></div></div><div><h2 className="text-2xl font-semibold">Slik kommer dere i gang</h2><ol className="mt-6 flex flex-col gap-5">{[['1','Pilot — én enhet'],['2','Evaluere — varsler, personaltid, dokumentasjon'],['3','Utrulling — enhet for enhet, rammeavtale']].map(([number, text]) => <li key={number} className="flex gap-4"><span className="font-semibold text-brand">{number}</span><span>{text}</span></li>)}</ol></div></div>
-    </section>
+        {/* Staff overview */}
+        <section className="bg-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1.15fr_1fr] lg:px-10">
+            <div className="order-2 lg:order-1">
+              <StaffOverview />
+            </div>
+            <div className="order-1 lg:order-2">
+              <Eyebrow>For personalet</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Én oversikt over hvem som snart skal flyttes</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Se trykkfordeling og tid i samme stilling for alle brukerne på avdelingen samtidig. Sykepleieren setter forflytningsplanen for hver bruker.
+              </p>
+              <ul className="mt-8 flex flex-col gap-5">
+                {[
+                  [Timer, 'Tid og stilling i sanntid', 'Hvor lenge hver bruker har sittet, og i hvilken stilling.'],
+                  [Bell, 'Påminnelse etter planen', 'På skjerm eller telefon, eller gjennom pasientvarslingen dere har.'],
+                  [ClipboardCheck, 'Logg uten ekstra klikk', 'Hver forflytning registreres med tidspunkt, med sporbarhet på endringer.'],
+                ].map(([Icon, t, d]) => {
+                  const I = Icon as typeof Timer
+                  return (
+                    <li key={t as string} className="flex gap-4">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+                        <I className="size-5" />
+                      </span>
+                      <span>
+                        <span className="block font-semibold">{t as string}</span>
+                        <span className="text-muted-foreground">{d as string}</span>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <section id="kontakt" className="bg-brand"><div className="mx-auto flex max-w-7xl flex-col gap-7 px-6 py-16 text-white lg:flex-row lg:items-center lg:justify-between lg:px-10"><div><h2 className="text-3xl font-semibold">Vil dere teste det i egen enhet?</h2><p className="mt-2 text-white/80">Ta kontakt, så setter vi opp en pilot.</p><a href="mailto:hello@verdanmedical.com" className="mt-4 inline-block text-sm underline underline-offset-4">hello@verdanmedical.com</a></div><a href="mailto:hello@verdanmedical.com?subject=Demo%20av%20Verdan%20Medical" className="inline-flex w-fit rounded-full bg-white px-6 py-3 font-semibold text-brand">Be om en demo</a></div></section>
-  </main><SiteFooter /></div>
+        {/* Privacy */}
+        <section id="personvern" className="relative overflow-hidden bg-ink text-white">
+          <div className="sensor-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-10">
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+              <div>
+                <Eyebrow light>Personvern og datasikkerhet</Eyebrow>
+                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Dataene forlater ikke deres nettverk</h2>
+                <p className="mt-5 text-lg leading-8 text-white/70">
+                  Vi vet at en ny løsning i helsetjenesten må godkjennes av IT-ansvarlig og personvernombud før den tas i bruk. Derfor er personvern en del av designet, ikke et tillegg.
+                </p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {privacy.map(({ icon: Icon, title, text }) => (
+                  <article key={title} className="rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10">
+                    <Icon className="size-6 text-[oklch(0.78_0.09_170)]" />
+                    <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                    <p className="mt-2 leading-7 text-white/65">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Integration + comfort */}
+        <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <div className="grid gap-6 md:grid-cols-2">
+            <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
+              <Plug className="size-7 text-brand" />
+              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Inn i systemene dere har</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                Logg og varsler skal havne der personalet allerede jobber. Vi tilpasser integrasjonen til hver kommune, for eksempel mot pasientvarsling gjennom velferdsteknologisk knutepunkt.
+              </p>
+            </article>
+            <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
+              <Feather className="size-7 text-brand" />
+              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Laget for å ikke merkes</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                Under 5 mm og med pustende toppstoff. Hvordan matten påvirker komfort og trykkavlastende puter, måler vi systematisk i pilotene.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {/* Pilot */}
+        <section id="pilot" className="border-y border-black/5 bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+              <div>
+                <Eyebrow>Pilot</Eyebrow>
+                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Liten innsats for avdelingen</h2>
+                <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                  Vi starter med noen få brukere som sitter mange timer i rullestol eller komfortstol. Fagsykepleier og pleiere er med fra første dag.
+                </p>
+                <p className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+                  <Users className="size-5 text-brand" /> I dialog med kommuner og sykehus i Midt-Norge og Innlandet
+                </p>
+              </div>
+              <ol className="relative grid gap-4">
+                {pilot.map(([t, d], i) => (
+                  <li key={t} className="flex gap-6 rounded-3xl bg-background p-6 ring-1 ring-black/5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{i + 1}</span>
+                    <div>
+                      <h3 className="font-semibold">{t}</h3>
+                      <p className="mt-1 leading-7 text-muted-foreground">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="sporsmal" className="mx-auto max-w-4xl px-6 py-24 lg:px-10">
+          <div className="text-center">
+            <Eyebrow>Spørsmål</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">Det vi ofte blir spurt om</h2>
+          </div>
+          <div className="mt-12 divide-y divide-black/10 border-y border-black/10">
+            {faq.map(([q, a]) => (
+              <details key={q} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
+                  {q}
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full ring-1 ring-black/10 transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section id="kontakt" className="px-6 pb-24 lg:px-10">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-brand px-8 py-16 text-white md:px-16 md:py-20">
+            <div className="sensor-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)]" />
+            <div className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <h2 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">Vil dere teste det på egen avdeling?</h2>
+                <p className="mt-4 text-lg text-white/80">Ta kontakt, så sender vi konseptet og setter opp et møte med dere, IT-ansvarlig og personvernombud.</p>
+              </div>
+              <div className="flex flex-col gap-3">
+                <a href="mailto:hello@verdanmedical.com?subject=Pilot%20med%20Verdan%20Medical" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-brand-strong transition hover:bg-white/90">
+                  Bli med i en pilot <ArrowRight className="size-4" />
+                </a>
+                <a href="mailto:hello@verdanmedical.com" className="text-center text-sm text-white/80 underline underline-offset-4 hover:text-white">
+                  hello@verdanmedical.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  )
 }

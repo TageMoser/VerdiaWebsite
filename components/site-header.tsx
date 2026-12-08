@@ -2,10 +2,10 @@ import { BrandMark } from '@/components/brand-mark'
 
 const nav = [
   ['Slik virker det', '#slik-virker-det'],
+  ['Tid spart', '#tid'],
   ['Produktet', '#produkt'],
   ['Personvern', '#personvern'],
   ['Pilot', '#pilot'],
-  ['Spørsmål', '#sporsmal'],
 ]
 
 export function SiteHeader() {

@@ -10,7 +10,7 @@ export function SiteFooter() {
             <span className="font-semibold">Verdan Medical</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6">
-            Trykkmåling i setet som hjelper personalet med å følge opp forflytning og dokumentasjon. Utviklet i Norge.
+            Sensormatter for stol og seng som sparer personalet tid på forflytning og dokumentasjon. Utviklet i Norge.
           </p>
         </div>
         <div className="text-sm">

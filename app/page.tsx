@@ -251,9 +251,7 @@ export default function Page() {
                 ))}
               </div>
             </div>
-            <div className="overflow-hidden rounded-[2rem] bg-white p-6 ring-1 ring-black/5">
-              <Image src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1159} className="h-auto w-full" />
-            </div>
+            <Image src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1123} className="h-auto w-full" />
           </div>
         </section>
 

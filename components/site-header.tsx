@@ -13,7 +13,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-black/5 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-10">
         <a href="#top" className="flex items-center gap-3" aria-label="Verdan Medical, til toppen">
-          <BrandMark className="h-6 w-auto text-brand" />
+          <BrandMark className="h-6 w-auto" />
           <span className="text-lg font-semibold tracking-tight">
             Verdan<span className="text-muted-foreground"> Medical</span>
           </span>

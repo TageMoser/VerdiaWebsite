@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight, Bell, ClipboardCheck, Feather, HardDrive, Layers, Lock, Network, Plug, ShieldCheck, Timer, Users } from 'lucide-react'
+import { ArrowRight, Bell, Moon, Sparkles, ClipboardCheck, Feather, HardDrive, Layers, Lock, Network, Plug, ShieldCheck, Timer, Users } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { SeatDemo } from '@/components/seat-demo'
@@ -14,7 +14,7 @@ const steps = [
   {
     icon: Bell,
     title: 'Varsle',
-    text: 'Matten minner personalet om forflytning etter planen sykepleieren har satt for hver bruker, på skjerm eller telefon.',
+    text: 'Matten minner personalet om forflytning etter planen sykepleieren har satt for hver bruker, gjennom pasientvarslingen dere allerede har.',
   },
   {
     icon: ClipboardCheck,
@@ -58,7 +58,7 @@ const pilot = [
   ['Oppstartsdag', 'Montering, oppkobling, avtaler og gjennomgang av datasikkerhet sammen med dere.'],
   ['Rutinene først', 'De første ukene lærer vi avdelingens rutiner. Personalet jobber som før.'],
   ['Omtrent en time i uka', 'Kort oppfølging med fagsykepleier. Piloten skal ikke ta ekstra tid i daglig drift.'],
-  ['Felles evaluering', 'Vi ser på varsler, dokumentasjon, komfort og personalets erfaringer sammen.'],
+  ['Felles evaluering', 'Vi måler tidsbruk, dokumentasjon, varsler, komfort og personalets erfaringer sammen.'],
 ]
 
 const faq = [
@@ -79,8 +79,12 @@ const faq = [
     'Lokalt på kommunens eget nettverk. I pilotoppsettet sendes ingenting til skyen. Vi går gjennom oppsettet med IT-ansvarlig og personvernombud før oppstart.',
   ],
   [
-    'Hvilke stoler passer den til?',
-    'Matten er laget for standard rullestoler og komfortstoler, og kan også brukes i seng. Den monteres på utstyret dere allerede har.',
+    'Fungerer den i både stol og seng?',
+    'Matten er laget for standard rullestoler og komfortstoler. En egen versjon for seng er under utvikling, og begge vises i samme oversikt. Matten monteres på utstyret dere allerede har.',
+  ],
+  [
+    'Bruker løsningen AI?',
+    'Ja, til å rapportere fakta. Programvaren kjenner igjen stillingsendringer og forflytninger og oppsummerer vakten. Den beregner ikke risiko, stiller ikke diagnose og tar ingen beslutninger for personalet.',
   ],
 ]
 
@@ -102,10 +106,10 @@ export default function Page() {
                 <span className="size-1.5 rounded-full bg-brand" /> Pilotprosjekter i norske kommuner
               </span>
               <h1 className="mt-6 max-w-2xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
-                Forflytning til rett tid. <span className="text-brand">Dokumentert automatisk.</span>
+                Mindre tid på dokumentasjon. <span className="text-brand">Mer tid til brukerne.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
-                En sensormatte tynnere enn 5 mm legges på puten brukeren allerede har. Personalet ser trykket og tiden siden siste forflytning, får en påminnelse etter planen dere har satt, og hver forflytning logges av seg selv.
+                En sensormatte tynnere enn 5 mm i rullestol og seng logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:bg-brand-strong">
@@ -118,7 +122,7 @@ export default function Page() {
               <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-6">
                 {[
                   ['< 5 mm', 'tynn matte'],
-                  ['400', 'målepunkter'],
+                  ['Stol og seng', 'én oversikt'],
                   ['Lokalt', 'ingen sky'],
                 ].map(([v, l]) => (
                   <div key={l}>
@@ -160,14 +164,75 @@ export default function Page() {
           </div>
         </section>
 
+        {/* Time saved */}
+        <section id="tid" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <div className="max-w-2xl">
+            <Eyebrow>Hva dere sparer</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
+            <p className="mt-5 text-lg leading-8 text-muted-foreground">
+              Snuskjema på papir, runder for å sjekke og varsler fra enda et system tar tid. Matten tar seg av registreringen, så personalet kan bruke tiden på brukerne. Hvor mye tid det sparer, måler vi i pilotene.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {[
+              [ClipboardCheck, 'Dokumentasjon uten ekstra klikk', 'Hver forflytning registreres automatisk med tidspunkt. Ingen snuskjema å fylle ut i etterkant.'],
+              [Moon, 'Bedre grunnlag om natten', 'Med sengeversjonen ser nattevakten om brukeren har endret stilling på egen hånd siden forrige runde. Personalet vurderer selv om det trengs en ny forflytning.'],
+              [Bell, 'Ett system å følge med på', 'Påminnelser kommer i pasientvarslingen dere allerede bruker, ikke i en ny app.'],
+            ].map(([Icon, t, d]) => {
+              const I = Icon as typeof Bell
+              return (
+                <article key={t as string} className="rounded-3xl bg-white p-8 ring-1 ring-black/5">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
+                    <I className="size-6" />
+                  </span>
+                  <h3 className="mt-8 text-xl font-semibold tracking-tight">{t as string}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* AI that reports facts */}
+        <section id="ai" className="border-y border-black/5 bg-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:px-10">
+            <div>
+              <Eyebrow>AI som rapporterer fakta</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Programvaren gjør registreringen, personalet tar beslutningene</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Algoritmer kjenner automatisk igjen stillingsendringer og forflytninger fra trykkbildet, og lager en kort oppsummering av vakten. Løsningen beregner ikke risiko og stiller ingen diagnose.
+              </p>
+            </div>
+            <div className="rounded-[2rem] bg-background p-7 ring-1 ring-black/5">
+              <div className="flex items-center gap-3">
+                <Sparkles className="size-5 text-brand" />
+                <p className="font-semibold">Vaktoppsummering, natt</p>
+              </div>
+              <ul className="mt-5 flex flex-col gap-3 text-sm leading-6">
+                {[
+                  ['Rom 14', '3 forflytninger registrert. Lengste tid i samme stilling: 2 t 10 min.'],
+                  ['Rom 09', 'Endret stilling selv 4 ganger mellom 23:00 og 05:00.'],
+                  ['Rom 22', 'Ingen bruker i sengen mellom 02:40 og 03:05.'],
+                ].map(([r, t]) => (
+                  <li key={r} className="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-black/5">
+                    <span className="w-16 shrink-0 font-semibold">{r}</span>
+                    <span className="text-muted-foreground">{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-center text-[11px] text-muted-foreground">Illustrasjon med simulerte data</p>
+            </div>
+          </div>
+        </section>
+
         {/* Product */}
         <section id="produkt" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
             <div>
               <Eyebrow>Produktet</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, på stolene dere allerede har</h2>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                Matten legges oppå eksisterende rullestolpute eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
+                Matten legges oppå eksisterende rullestolpute, komfortstol eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
               </p>
               <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
                 {layers.map(([title, d], i) => (
@@ -258,9 +323,9 @@ export default function Page() {
           <div className="grid gap-6 md:grid-cols-2">
             <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
               <Plug className="size-7 text-brand" />
-              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Inn i systemene dere har</h2>
+              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Varsler gjennom alarmsystemet dere har</h2>
               <p className="mt-4 leading-7 text-muted-foreground">
-                Logg og varsler skal havne der personalet allerede jobber. Vi tilpasser integrasjonen til hver kommune, for eksempel mot pasientvarsling gjennom velferdsteknologisk knutepunkt.
+                Påminnelser sendes gjennom pasientvarslingen avdelingen allerede bruker, for eksempel via velferdsteknologisk knutepunkt (VKP), så personalet slipper en ny app å følge med på. Loggen skal inn i journalsystemet der kommunen åpner for det.
               </p>
             </article>
             <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">

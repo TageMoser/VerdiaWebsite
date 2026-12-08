@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
         <div>
           <div className="flex items-center gap-3 text-white">
-            <BrandMark className="h-6 w-auto text-brand" />
+            <BrandMark className="h-6 w-auto" onDark />
             <span className="font-semibold">Verdan Medical</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6">

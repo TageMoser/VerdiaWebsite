@@ -15,11 +15,11 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
 
-// Position of each highlight on the card, in percent of the card's box.
+// One highlight per step. Rings are measured from the [data-focus] elements inside the demo.
 const focus = [
-  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', ring: 'left-[3%] top-[19%] h-[49%] w-[48%]', label: 'left-[-3.5rem] top-[71%]', from: [-60, 0] },
-  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', ring: 'left-[53%] top-[42%] h-[11%] w-[44%]', label: 'right-[-3rem] top-[55%]', from: [60, 0] },
-  { icon: ClipboardCheck, title: 'Forflytning logget', text: 'Automatisk, med tidspunkt', ring: 'left-[53%] top-[69%] h-[21%] w-[44%]', label: 'right-[-2.5rem] bottom-[-1.5rem]', from: [0, 60] },
+  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', label: 'left-[-3.5rem]', from: [-60, 0] },
+  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', label: 'right-[-3rem]', from: [60, 0] },
+  { icon: ClipboardCheck, title: 'Forflytning logget', text: 'Automatisk, med tidspunkt', label: 'right-[-2.5rem]', from: [0, 60] },
 ] as const
 
 export function HeroStage({ children }: { children: React.ReactNode }) {
@@ -41,6 +41,27 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
     const target = [0, 0, 0, 0]
     const cur = [0, 0, 0, 0]
     let raf = 0
+
+    // Place each ring on its [data-focus] element, and its label just below it.
+    const layout = () => {
+      const cr = card.getBoundingClientRect()
+      const s = cr.width / card.offsetWidth || 1
+      focus.forEach((_, i) => {
+        const el = card.querySelector<HTMLElement>(`[data-focus="${i}"]`)
+        const ring = ringRefs.current[i]
+        const label = labelRefs.current[i]
+        if (!el || !ring) return
+        const r = el.getBoundingClientRect()
+        const pad = 6
+        const top = (r.top - cr.top) / s - pad
+        const height = r.height / s + pad * 2
+        ring.style.left = `${(r.left - cr.left) / s - pad}px`
+        ring.style.top = `${top}px`
+        ring.style.width = `${r.width / s + pad * 2}px`
+        ring.style.height = `${height}px`
+        if (label) label.style.top = `${top + height + 12}px`
+      })
+    }
 
     const measure = () => {
       const vh = window.innerHeight
@@ -111,6 +132,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         return
       }
       measure()
+      layout()
       if (!raf) raf = requestAnimationFrame(tick)
     }
 
@@ -152,7 +174,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
               ringRefs.current[i] = el
             }}
             aria-hidden="true"
-            className={`pointer-events-none absolute rounded-2xl opacity-0 shadow-[0_0_0_3px_var(--brand),0_0_0_10px_rgb(62_157_98/0.18)] will-change-transform ${f.ring}`}
+            className={`pointer-events-none absolute rounded-2xl opacity-0 shadow-[0_0_0_3px_var(--brand),0_0_0_10px_rgb(62_157_98/0.18)] will-change-transform`}
           />
         ))}
         {focus.map(({ icon: Icon, title, text, label }, i) => (

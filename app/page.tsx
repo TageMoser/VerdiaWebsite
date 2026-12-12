@@ -102,11 +102,12 @@ export default function Page() {
           <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-28 lg:pt-24">
             <div>
-              <h1 className="max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">SmartMat · sensormatte for rullestol og seng</p>
+              <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
                 Mindre tid på dokumentasjon. <span className="text-muted-foreground">Mer tid til brukerne.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
-                En sensormatte tynnere enn 5 mm i rullestol og seng logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
+                SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong">

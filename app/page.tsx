@@ -113,76 +113,83 @@ export default function Page() {
       <SiteHeader />
       <Motion />
       <main>
-        {/* Hero */}
-        <section data-hero-pin className="relative lg:h-[175vh]">
-          <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:overflow-hidden">
-          <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
-          <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-0 lg:pt-20">
+        {/* Hero + how it works: one scroll scene. On desktop the demo on the right stays
+            in view while the left column scrolls from the hero into the three steps. */}
+        <section data-scene className="relative overflow-x-clip">
+          <div className="sensor-grid-light pointer-events-none absolute inset-x-0 top-0 h-screen [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[100vh] hidden border-y border-black/5 bg-white lg:block" />
+          <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-10">
             <div>
-              <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
-              <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
-                <Words text="Mindre tid på dokumentasjon." start={1} />{' '}
-                <span className="text-muted-foreground">
-                  <Words text="Mer tid til brukerne." start={5} />
-                </span>
-              </h1>
-              <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
-                SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
-              </p>
-              <div className="intro mt-10 flex flex-wrap items-center gap-4" style={{ '--d': '800ms' } as React.CSSProperties}>
-                <a href="#kontakt" className="group inline-flex active:scale-[0.97] items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong">
-                  Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <a href="#slik-virker-det" className="group inline-flex active:scale-[0.97] items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background">
-                  Slik virker det
-                </a>
+              <div className="pb-14 pt-16 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pb-0 lg:pt-16">
+                <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
+                <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+                  <Words text="Mindre tid på dokumentasjon." start={1} />{' '}
+                  <span className="text-muted-foreground">
+                    <Words text="Mer tid til brukerne." start={5} />
+                  </span>
+                </h1>
+                <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
+                  SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
+                </p>
+                <div className="intro mt-10 flex flex-wrap items-center gap-4" style={{ '--d': '800ms' } as React.CSSProperties}>
+                  <a href="#kontakt" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
+                    Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                  <a href="#slik-virker-det" className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background active:scale-[0.97]">
+                    Slik virker det
+                  </a>
+                </div>
+                <dl className="intro mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-6" style={{ '--d': '950ms' } as React.CSSProperties}>
+                  {[
+                    ['< 5 mm', 'tynn matte'],
+                    ['Stol og seng', 'én oversikt'],
+                    ['Lokalt', 'ingen sky'],
+                  ].map(([v, l]) => (
+                    <div key={l}>
+                      <dt className="sr-only">{l}</dt>
+                      <dd className="font-serif text-2xl tracking-tight">{v}</dd>
+                      <dd className="text-sm text-muted-foreground">{l}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <dl className="intro mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-6" style={{ '--d': '950ms' } as React.CSSProperties}>
-                {[
-                  ['< 5 mm', 'tynn matte'],
-                  ['Stol og seng', 'én oversikt'],
-                  ['Lokalt', 'ingen sky'],
-                ].map(([v, l]) => (
-                  <div key={l}>
-                    <dt className="sr-only">{l}</dt>
-                    <dd className="font-serif text-2xl tracking-tight">{v}</dd>
-                    <dd className="text-sm text-muted-foreground">{l}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="intro intro-scale" style={{ '--d': '400ms' } as React.CSSProperties}>
-              <HeroStage>
-                <SeatDemo />
-              </HeroStage>
-            </div>
-          </div>
-          </div>
-        </section>
 
-        {/* How it works */}
-        <section id="slik-virker-det" className="border-y border-black/5 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-            <div className="max-w-2xl">
-              <Eyebrow>Slik virker det</Eyebrow>
-              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
-              <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-                Matten støtter rutinene for forflytning. Personalet har ansvaret og følger planen sykepleieren har satt, matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
-              </p>
+              {/* Phones and tablets: the demo sits between the hero and the steps */}
+              <div className="intro intro-scale pb-16 lg:hidden" style={{ '--d': '400ms' } as React.CSSProperties}>
+                <SeatDemo />
+              </div>
+
+              <div id="slik-virker-det" className="pb-20 lg:pb-[22vh] lg:pt-28">
+                <Eyebrow>Slik virker det</Eyebrow>
+                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
+                <p data-reveal className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
+                  Matten støtter rutinene for forflytning. Personalet har ansvaret og følger planen sykepleieren har satt, matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
+                </p>
+                <div className="mt-12 grid gap-6 lg:mt-0 lg:block">
+                  {steps.map(({ icon: Icon, title, text }, i) => (
+                    <article key={title} data-step={i} className="rounded-3xl bg-white p-8 ring-1 ring-black/5 lg:flex lg:min-h-[72vh] lg:flex-col lg:justify-center lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0">
+                      <div className="flex items-center gap-4">
+                        <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
+                          <Icon className="size-6" />
+                        </span>
+                        <span className="text-sm font-semibold tabular-nums text-muted-foreground">0{i + 1}</span>
+                      </div>
+                      <h3 className="mt-6 text-2xl font-medium tracking-tight lg:font-serif lg:text-6xl lg:font-normal">{title}</h3>
+                      <p className="mt-3 max-w-md leading-7 text-muted-foreground lg:mt-5 lg:text-lg lg:leading-8">{text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
-              {steps.map(({ icon: Icon, title, text }, i) => (
-                <article key={title} className="lift relative rounded-3xl bg-background p-8 ring-1 ring-black/5">
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
-                      <Icon className="size-6" />
-                    </span>
-                    <span className="text-sm font-semibold tabular-nums text-muted-foreground">0{i + 1}</span>
-                  </div>
-                  <h3 className="mt-8 text-2xl font-medium tracking-tight">{title}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{text}</p>
-                </article>
-              ))}
+
+            <div className="hidden lg:block">
+              <div className="sticky top-0 flex h-screen items-center pt-10">
+                <div className="intro intro-scale w-full" style={{ '--d': '400ms' } as React.CSSProperties}>
+                  <HeroStage>
+                    <SeatDemo />
+                  </HeroStage>
+                </div>
+              </div>
             </div>
           </div>
         </section>

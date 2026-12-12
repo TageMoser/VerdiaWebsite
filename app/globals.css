@@ -176,9 +176,10 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Motion on this site plays for everyone, including visitors with "reduce motion"
+   turned on (the owner's choice). Only smooth anchor scrolling is switched off for them. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 @keyframes pulse-dot {
@@ -248,12 +249,3 @@ details::details-content {
   transition: height 0.5s var(--ease-out-soft), content-visibility 0.5s allow-discrete;
 }
 details[open]::details-content { height: auto; }
-
-/* Reduced motion: no movement or blur, just gentle fades */
-@media (prefers-reduced-motion: reduce) {
-  .intro, .word { animation: fade-in 0.8s ease both !important; animation-delay: 0s !important; }
-  .float-slow { animation: none !important; }
-  .motion-ready [data-reveal]:not(.is-in) { transform: none; filter: none; }
-  .motion-ready [data-reveal].is-in { transition: opacity 0.8s ease !important; }
-  .lift:hover { translate: none; }
-}

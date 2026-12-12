@@ -154,12 +154,30 @@ export default function Page() {
                 </dl>
               </div>
 
-              {/* Phones and tablets: the demo sits between the hero and the steps */}
-              <div className="intro intro-scale pb-16 lg:hidden" style={{ '--d': '400ms' } as React.CSSProperties}>
-                <SeatDemo />
-              </div>
-
-              <div id="slik-virker-det" className="pb-20 lg:pb-[42vh] lg:pt-24">
+              <div id="slik-virker-det" className="scroll-mt-20 pb-16 lg:pb-[42vh] lg:pt-24">
+                {/* Phones, tablets and half-screen windows: the demo pins under the header
+                    and the three steps cross-fade beneath it while this track scrolls past. */}
+                <div data-track className="relative h-[calc(100svh+190vh)] lg:hidden">
+                  <div data-pin className="sticky top-[4.5rem] flex h-[calc(100svh-4.5rem)] flex-col items-center pt-5">
+                    <div data-fit className="w-full max-w-xl">
+                      <HeroStage narrow>
+                        <SeatDemo compact />
+                      </HeroStage>
+                    </div>
+                    <div className="relative mt-6 w-full max-w-xl flex-1">
+                      {steps.map(({ title, text }, i) => (
+                        <article key={title} data-mstep={i} className={`absolute inset-x-0 top-0 will-change-transform ${i ? 'opacity-0' : ''}`}>
+                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                            Slik virker det <span className="ml-1 tabular-nums text-muted-foreground">0{i + 1}</span>
+                          </p>
+                          <h3 className="mt-2 font-serif text-4xl font-normal tracking-tight">{title}</h3>
+                          <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="hidden lg:block">
                 <Eyebrow>Slik virker det</Eyebrow>
                 <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
                 <p data-reveal className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
@@ -178,6 +196,7 @@ export default function Page() {
                       <p className="mt-3 max-w-md leading-7 text-muted-foreground lg:mt-3 lg:text-lg lg:leading-8">{text}</p>
                     </article>
                   ))}
+                </div>
                 </div>
               </div>
             </div>

@@ -195,13 +195,13 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
     }
   }, [narrow])
 
-  // Field photos behind the card (Unsplash License, served from Unsplash's image CDN),
+  // Photos from care settings behind the card (Unsplash License, served from Unsplash's image CDN),
   // each under a tint from the site palette so they sit in the same colour family.
   const photo = (id: string) => `url(https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70)`
   const panels = [
-    { cls: 'left-[-7%] top-[14%] h-[78%] w-[46%] bg-brand', img: photo('1667344238075-c3742c5f86a1'), tint: 'rgb(62 157 98 / 0.28)' },
-    { cls: 'right-[-9%] top-[-9%] h-[84%] w-[62%] bg-ink', img: photo('1621157281949-65e2de4ba88b'), tint: 'rgb(31 58 46 / 0.5)' },
-    { cls: 'right-[-5%] bottom-[-12%] h-[40%] w-[58%] bg-brand-soft', img: photo('1624997983073-d389978a67c1'), tint: 'rgb(224 238 229 / 0.3)' },
+    { cls: 'left-[-7%] top-[14%] h-[78%] w-[46%] bg-brand', img: photo('1765896387387-0538bc9f997e'), tint: 'rgb(62 157 98 / 0.22)' },
+    { cls: 'right-[-9%] top-[-9%] h-[84%] w-[62%] bg-ink', img: photo('1762955911431-4c44c7c3f408'), tint: 'rgb(31 58 46 / 0.35)' },
+    { cls: 'right-[-5%] bottom-[-12%] h-[40%] w-[58%] bg-brand-soft', img: photo('1773227054058-afd18b554e8f'), tint: 'rgb(224 238 229 / 0.2)' },
   ]
 
   return (

@@ -412,11 +412,11 @@ export default function Page() {
         {/* CTA */}
         <section id="kontakt" className="px-6 pb-24 lg:px-10">
           <div data-reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-brand px-8 py-16 text-white md:px-16 md:py-20">
-            {/* Field photo (Unsplash License) under a brand-green tint */}
+            {/* Photo from the field (Unsplash License) under a brand-green tint */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: 'linear-gradient(90deg, rgb(47 125 77 / 0.92), rgb(47 125 77 / 0.55)), url(https://images.unsplash.com/photo-1560559383-338dc7faf062?auto=format&fit=crop&w=1600&q=70)' }}
+              style={{ backgroundImage: 'linear-gradient(90deg, rgb(47 125 77 / 0.94), rgb(47 125 77 / 0.5)), url(https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=1600&q=70)' }}
             />
             <div className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">

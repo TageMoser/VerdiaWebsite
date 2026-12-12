@@ -178,7 +178,7 @@ export default function Page() {
                     </div>
                   </div>
                   {/* scroll room while the card is pinned */}
-                  <div aria-hidden="true" className="h-[190vh]" />
+                  <div aria-hidden="true" className="h-[150vh] sm:h-[190vh]" />
                 </div>
                 {/* Narrow screens: the hero paragraph, buttons and key facts come after the demo,
                     so the visual follows straight after the headline. */}
@@ -245,15 +245,15 @@ export default function Page() {
         </section>
 
         {/* Product */}
-        <section id="produkt" className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+        <section id="produkt" className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
             <div>
               <Eyebrow>Produktet</Eyebrow>
               <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
               <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
                 Legges oppå rullestolputen, komfortstolen eller madrassen dere allerede har.
               </p>
-              <ol data-stagger className="mt-10 divide-y divide-black/10 border-y border-black/10">
+              <ol data-stagger className="mt-10 hidden divide-y divide-black/10 border-y border-black/10 sm:block">
                 {layers.map(([title, d], i) => (
                   <li key={title} className="flex items-baseline gap-5 py-4">
                     <span className="w-6 text-sm font-semibold tabular-nums text-brand">{i + 1}</span>
@@ -262,7 +262,7 @@ export default function Page() {
                   </li>
                 ))}
               </ol>
-              <div data-stagger className="mt-8 flex flex-wrap gap-3 text-sm">
+              <div data-stagger className="mt-6 flex flex-wrap gap-2 text-sm sm:mt-8 sm:gap-3">
                 {['Montert høyde under 5 mm', 'Rullestol, komfortstol og seng', 'Selvtest varsler ved sensorfeil'].map((t) => (
                   <span key={t} className="rounded-full bg-white px-4 py-2 font-medium ring-1 ring-black/5">
                     {t}
@@ -276,7 +276,7 @@ export default function Page() {
 
         {/* AI that reports facts */}
         <section id="ai" className="border-y border-black/5 bg-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:px-10">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:px-10 lg:py-24">
             <div>
               <Eyebrow>AI som rapporterer fakta</Eyebrow>
               <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Programvaren gjør registreringen, personalet tar beslutningene</h2>
@@ -284,11 +284,11 @@ export default function Page() {
                 Programvaren kjenner igjen stillingsendringer og forflytninger og oppsummerer vakten. Den beregner ikke risiko og stiller ingen diagnose.
               </p>
             </div>
-            <div data-reveal className="rounded-[2rem] bg-background p-7 ring-1 ring-black/5">
-              <div className="flex items-center gap-3">
-                <Sparkles className="size-5 text-brand" />
+            <div data-reveal className="rounded-[2rem] bg-background p-5 ring-1 ring-black/5 sm:p-7">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Sparkles className="size-5 shrink-0 text-brand" />
                 <p className="font-semibold">Vaktoppsummering, natt</p>
-                <span className="ml-auto rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
+                <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
               </div>
               <ul data-stagger className="mt-5 flex flex-col gap-3 text-sm leading-6">
                 {[
@@ -308,7 +308,7 @@ export default function Page() {
         </section>
 
         {/* Time saved */}
-        <section id="tid" className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+        <section id="tid" className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
           <div className="max-w-2xl">
             <Eyebrow>Hva dere sparer</Eyebrow>
             <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
@@ -316,7 +316,7 @@ export default function Page() {
               Matten tar seg av registreringen. Hvor mye tid det sparer, måler vi i pilotene.
             </p>
           </div>
-          <div data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
+          <div data-stagger className="mt-8 flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mb-0 md:mt-14 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0">
             {[
               [ClipboardCheck, 'Dokumentasjon uten ekstra klikk', 'Ingen snuskjema å fylle ut i etterkant.'],
               [Moon, 'Bedre grunnlag om natten', 'Med sengeversjonen ser nattevakten om brukeren har endret stilling selv.'],
@@ -324,11 +324,11 @@ export default function Page() {
             ].map(([Icon, t, d]) => {
               const I = Icon as typeof Bell
               return (
-                <article key={t as string} className="lift rounded-3xl bg-white p-8 ring-1 ring-black/5">
+                <article key={t as string} className="lift w-[80%] shrink-0 snap-start rounded-3xl bg-white p-6 ring-1 ring-black/5 md:w-auto md:p-8">
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
                     <I className="size-6" />
                   </span>
-                  <h3 className="mt-8 text-xl font-medium tracking-tight">{t as string}</h3>
+                  <h3 className="mt-5 text-xl font-medium tracking-tight md:mt-8">{t as string}</h3>
                   <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
                 </article>
               )
@@ -339,8 +339,8 @@ export default function Page() {
         {/* Privacy */}
         <section id="personvern" className="relative overflow-hidden bg-ink text-white">
           <div className="sensor-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-          <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+          <div className="relative mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
               <div>
                 <Eyebrow light>Personvern og datasikkerhet</Eyebrow>
                 <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Dataene forlater ikke deres nettverk</h2>
@@ -348,9 +348,9 @@ export default function Page() {
                   Personvern er en del av designet, ikke et tillegg.
                 </p>
               </div>
-              <div data-stagger className="grid gap-5 sm:grid-cols-2">
+              <div data-stagger className="flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0">
                 {privacy.map(({ icon: Icon, title, text }) => (
-                  <article key={title} className="lift rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10">
+                  <article key={title} className="lift w-[80%] shrink-0 snap-start rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 sm:w-auto sm:p-7">
                     <Icon className="size-6 text-[oklch(0.78_0.09_170)]" />
                     <h3 className="mt-5 text-lg font-medium">{title}</h3>
                     <p className="mt-2 leading-7 text-white/65">{text}</p>
@@ -363,8 +363,8 @@ export default function Page() {
 
         {/* Pilot */}
         <section id="pilot" className="border-y border-black/5 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
               <div>
                 <Eyebrow>Pilot</Eyebrow>
                 <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Liten innsats for avdelingen</h2>
@@ -375,9 +375,9 @@ export default function Page() {
                   <Users className="size-5 text-brand" /> I dialog med kommuner og sykehus i Midt-Norge og Innlandet
                 </p>
               </div>
-              <ol data-stagger className="relative grid gap-4">
+              <ol data-stagger className="relative flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-0 sm:grid sm:gap-4 sm:overflow-visible sm:p-0">
                 {pilot.map(([t, d], i) => (
-                  <li key={t} className="lift flex gap-6 rounded-3xl bg-background p-6 ring-1 ring-black/5">
+                  <li key={t} className="lift flex w-[80%] shrink-0 snap-start gap-4 rounded-3xl bg-background p-5 ring-1 ring-black/5 sm:w-auto sm:gap-6 sm:p-6">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{i + 1}</span>
                     <div>
                       <h3 className="font-medium">{t}</h3>
@@ -391,12 +391,12 @@ export default function Page() {
         </section>
 
         {/* FAQ */}
-        <section id="sporsmal" className="mx-auto max-w-4xl px-6 py-16 lg:px-10 lg:py-20">
+        <section id="sporsmal" className="mx-auto max-w-4xl px-6 py-12 lg:px-10 lg:py-20">
           <div className="text-center">
             <Eyebrow>Spørsmål</Eyebrow>
             <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight md:text-5xl">Det vi ofte blir spurt om</h2>
           </div>
-          <div data-stagger className="mt-12 divide-y divide-black/10 border-y border-black/10">
+          <div data-stagger className="mt-8 divide-y divide-black/10 border-y border-black/10">
             {faq.map(([q, a]) => (
               <details key={q} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">

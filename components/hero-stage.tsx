@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { Bell, ClipboardCheck, Layers } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Bell, ClipboardCheck, Layers, Sparkles } from 'lucide-react'
 
 // Scroll scene for the hero visual (desktop). The demo card stays in view while
 // the page scrolls from the hero into "Slik virker det":
@@ -23,6 +23,7 @@ const focus = [
 ] as const
 
 export function HeroStage({ children }: { children: React.ReactNode }) {
+  const [writing, setWriting] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const panelRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -41,6 +42,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
     const target = [0, 0, 0, 0]
     const cur = [0, 0, 0, 0]
     let raf = 0
+    let writing = false
 
     // Place each ring on its [data-focus] element, and its label just below it.
     const layout = () => {
@@ -59,7 +61,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         ring.style.top = `${top}px`
         ring.style.width = `${r.width / s + pad * 2}px`
         ring.style.height = `${height}px`
-        if (label) label.style.top = `${top + height + 12}px`
+        if (label && i < 2) label.style.top = `${top + height + 12}px`
       })
     }
 
@@ -69,7 +71,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
       stepEls.forEach((el, i) => {
         const r = el.getBoundingClientRect()
         const d = Math.abs(r.top + r.height / 2 - vh / 2)
-        target[i + 1] = 1 - clamp((d - vh * 0.12) / (vh * 0.3))
+        // a step is fully lit near the middle of the viewport and fades over about its own height
+        target[i + 1] = 1 - clamp((d - r.height * 0.2) / (r.height * 0.6))
       })
     }
 
@@ -100,6 +103,10 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         if (label) {
           label.style.opacity = String(k)
           label.style.transform = `translate3d(${lerp(f.from[0], 0, k)}px, ${lerp(f.from[1], 0, k)}px, 0) scale(${lerp(0.9, 1, k)})`
+        }
+        if (i === 2) {
+          if (cur[3] > 0.6 && !writing) setWriting((writing = true))
+          else if (cur[3] < 0.12 && writing) setWriting((writing = false))
         }
         const step = stepEls[i]
         if (step) {
@@ -177,7 +184,19 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
             className={`pointer-events-none absolute rounded-2xl opacity-0 shadow-[0_0_0_3px_var(--brand),0_0_0_10px_rgb(62_157_98/0.18)] will-change-transform`}
           />
         ))}
-        {focus.map(({ icon: Icon, title, text, label }, i) => (
+        {focus.map(({ icon: Icon, title, text, label }, i) =>
+          i === 2 ? (
+            <div
+              key={title}
+              ref={(el) => {
+                labelRefs.current[i] = el
+              }}
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[-2.5rem] left-[-3.5rem] z-10 w-[21rem] rounded-2xl bg-white p-5 opacity-0 shadow-[0_24px_60px_-18px_rgb(32_55_46/0.45)] ring-1 ring-black/5 will-change-transform"
+            >
+              <ShiftSummary active={writing} />
+            </div>
+          ) : (
           <div
             key={title}
             ref={(el) => {
@@ -194,8 +213,54 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
               <span className="block text-xs text-muted-foreground">{text}</span>
             </span>
           </div>
-        ))}
+          ),
+        )}
       </div>
     </div>
+  )
+}
+
+// The write-up the software produces from the automatic log, typed out while the
+// "Logge" step is in view. Simulated data, like the demo it sits on.
+const SUMMARY = [
+  '4 forflytninger registrert: 05:12, 07:04, 09:10 og 11:15.',
+  'Lengste tid i samme stilling: 2 t 05 min.',
+  'Påminnelse sendt 1 gang, etter planen.',
+]
+const SUMMARY_TEXT = SUMMARY.join('\n')
+
+function ShiftSummary({ active }: { active: boolean }) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!active) {
+      setN(0)
+      return
+    }
+    const id = window.setInterval(() => {
+      setN((v) => {
+        if (v >= SUMMARY_TEXT.length) {
+          window.clearInterval(id)
+          return v
+        }
+        return v + 1
+      })
+    }, 28)
+    return () => window.clearInterval(id)
+  }, [active])
+  const done = n >= SUMMARY_TEXT.length
+  return (
+    <>
+      <div className="flex items-center gap-2">
+        <Sparkles className="size-4 text-brand" />
+        <span className="text-sm font-semibold">Vaktoppsummering</span>
+        <span className="ml-auto text-[11px] text-muted-foreground">Rom 22 · Stol A</span>
+      </div>
+      <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'Skrevet fra loggen' : 'Skriver fra loggen …'}</p>
+      <p className="mt-3 min-h-[7.5rem] whitespace-pre-line text-sm leading-6">
+        {SUMMARY_TEXT.slice(0, n)}
+        {!done && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-brand" />}
+      </p>
+      <p className="mt-2 text-[10px] text-muted-foreground">Illustrasjon med simulerte data</p>
+    </>
   )
 }

@@ -412,7 +412,12 @@ export default function Page() {
         {/* CTA */}
         <section id="kontakt" className="px-6 pb-24 lg:px-10">
           <div data-reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-brand px-8 py-16 text-white md:px-16 md:py-20">
-            <div className="sensor-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)]" />
+            {/* Field photo (Unsplash License) under a brand-green tint */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: 'linear-gradient(90deg, rgb(47 125 77 / 0.92), rgb(47 125 77 / 0.55)), url(https://images.unsplash.com/photo-1560559383-338dc7faf062?auto=format&fit=crop&w=1600&q=70)' }}
+            />
             <div className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
                 <h2 data-reveal className="text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Vil dere teste det på egen avdeling?</h2>

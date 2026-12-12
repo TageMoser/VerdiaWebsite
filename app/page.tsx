@@ -1,9 +1,8 @@
 import Image from 'next/image'
-import { ArrowRight, Bell, Moon, Sparkles, ClipboardCheck, Feather, HardDrive, Layers, Lock, Network, Plug, ShieldCheck, Timer, Users } from 'lucide-react'
+import { ArrowRight, Bell, Moon, Sparkles, ClipboardCheck, HardDrive, Layers, Lock, Network, ShieldCheck, Users } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { SeatDemo } from '@/components/seat-demo'
-import { StaffOverview } from '@/components/staff-overview'
 import { Motion } from '@/components/motion'
 import { HeroStage } from '@/components/hero-stage'
 
@@ -120,13 +119,11 @@ export default function Page() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--hero-h)] hidden border-y border-black/5 bg-white lg:block" />
           <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-10">
             <div>
-              <div className="pb-14 pt-10 lg:h-[var(--hero-h)] lg:pb-0 lg:pt-12">
+              <div className="pb-24 pt-10 lg:h-[var(--hero-h)] lg:pb-0 lg:pt-12">
                 <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
                 <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
                   <Words text="Mindre tid på dokumentasjon." start={1} />{' '}
-                  <span className="text-muted-foreground">
-                    <Words text="Mer tid til brukerne." start={5} />
-                  </span>
+                  <Words text="Mer tid til brukerne." start={5} />
                 </h1>
                 <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
                   SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og minner personalet etter planen sykepleieren har satt.
@@ -139,7 +136,7 @@ export default function Page() {
                     Slik virker det
                   </a>
                 </div>
-                <dl className="intro mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-6" style={{ '--d': '950ms' } as React.CSSProperties}>
+                <dl className="intro mt-12 grid max-w-lg grid-cols-3 gap-3 border-t sm:gap-6 border-black/10 pt-6" style={{ '--d': '950ms' } as React.CSSProperties}>
                   {[
                     ['< 5 mm', 'tynn matte'],
                     ['Stol og seng', 'én oversikt'],
@@ -147,24 +144,24 @@ export default function Page() {
                   ].map(([v, l]) => (
                     <div key={l}>
                       <dt className="sr-only">{l}</dt>
-                      <dd className="font-serif text-2xl tracking-tight">{v}</dd>
+                      <dd className="whitespace-nowrap font-serif text-lg tracking-tight sm:text-2xl">{v}</dd>
                       <dd className="text-sm text-muted-foreground">{l}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <div id="slik-virker-det" className="scroll-mt-20 pb-16 lg:pb-[42vh] lg:pt-24">
+              <div id="slik-virker-det" className="scroll-mt-20 pb-6 lg:pb-[42vh] lg:pt-24">
                 {/* Phones, tablets and half-screen windows: the demo pins under the header
                     and the three steps cross-fade beneath it while this track scrolls past. */}
-                <div data-track className="relative h-[calc(100svh+190vh)] lg:hidden">
-                  <div data-pin className="sticky top-[4.5rem] flex h-[calc(100svh-4.5rem)] flex-col items-center pt-5">
+                <div data-track className="relative lg:hidden">
+                  <div data-pin className="sticky top-[4.5rem] flex flex-col items-center pt-5">
                     <div data-fit className="w-full max-w-xl">
                       <HeroStage narrow>
                         <SeatDemo compact />
                       </HeroStage>
                     </div>
-                    <div className="relative mt-6 w-full max-w-xl flex-1">
+                    <div data-msteps className="relative mt-6 min-h-36 w-full max-w-xl">
                       {steps.map(({ title, text }, i) => (
                         <article key={title} data-mstep={i} className={`absolute inset-x-0 top-0 will-change-transform ${i ? 'opacity-0' : ''}`}>
                           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
@@ -176,6 +173,8 @@ export default function Page() {
                       ))}
                     </div>
                   </div>
+                  {/* scroll room while the card is pinned */}
+                  <div aria-hidden="true" className="h-[190vh]" />
                 </div>
                 <div className="hidden lg:block">
                 <Eyebrow>Slik virker det</Eyebrow>
@@ -304,42 +303,6 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Staff overview */}
-        <section className="bg-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1.15fr_1fr] lg:px-10">
-            <div data-reveal className="order-2 lg:order-1">
-              <StaffOverview />
-            </div>
-            <div className="order-1 lg:order-2">
-              <Eyebrow>For personalet</Eyebrow>
-              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Én oversikt over hvem som snart skal flyttes</h2>
-              <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-                Tid i samme stilling for alle brukerne på avdelingen, samtidig.
-              </p>
-              <ul data-stagger className="mt-8 flex flex-col gap-5">
-                {[
-                  [Timer, 'Tid og stilling i sanntid', ''],
-                  [Bell, 'Påminnelse etter planen', ''],
-                  [ClipboardCheck, 'Logg uten ekstra klikk', ''],
-                ].map(([Icon, t, d]) => {
-                  const I = Icon as typeof Timer
-                  return (
-                    <li key={t as string} className="flex items-center gap-4">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
-                        <I className="size-5" />
-                      </span>
-                      <span>
-                        <span className="block font-semibold">{t as string}</span>
-                        {d ? <span className="text-muted-foreground">{d as string}</span> : null}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* Privacy */}
         <section id="personvern" className="relative overflow-hidden bg-ink text-white">
           <div className="sensor-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
@@ -362,26 +325,6 @@ export default function Page() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Integration + comfort */}
-        <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-          <div data-stagger className="grid gap-6 md:grid-cols-2">
-            <article className="lift rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
-              <Plug className="size-7 text-brand" />
-              <h2 data-reveal className="mt-6 text-2xl font-serif font-normal tracking-tight md:text-3xl">Varsler gjennom alarmsystemet dere har</h2>
-              <p data-reveal className="mt-4 leading-7 text-muted-foreground">
-                Påminnelser går gjennom pasientvarslingen avdelingen allerede bruker, for eksempel via velferdsteknologisk knutepunkt (VKP).
-              </p>
-            </article>
-            <article className="lift rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
-              <Feather className="size-7 text-brand" />
-              <h2 data-reveal className="mt-6 text-2xl font-serif font-normal tracking-tight md:text-3xl">Laget for å ikke merkes</h2>
-              <p data-reveal className="mt-4 leading-7 text-muted-foreground">
-                Under 5 mm, med pustende toppstoff. Komfort måler vi systematisk i pilotene.
-              </p>
-            </article>
           </div>
         </section>
 

@@ -294,9 +294,9 @@ function ShiftSummary({ active, compact = false }: { active: boolean; compact?: 
       <div className="flex items-center gap-2">
         <Sparkles className="size-4 text-brand" />
         <span className="text-sm font-semibold">Vaktoppsummering</span>
-        <span className="ml-auto text-[11px] text-muted-foreground">Rom 22 · Stol A</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
       </div>
-      <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'Skrevet fra loggen' : 'Skriver fra loggen …'}</p>
+      <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'AI har oppsummert vakten fra loggen' : 'AI skriver fra loggen …'}</p>
       <p className={`whitespace-pre-line ${compact ? 'mt-2 min-h-[5rem] text-[13px] leading-5 sm:min-h-[3.75rem]' : 'mt-3 min-h-[7.5rem] text-sm leading-6'}`}>
         {SUMMARY_TEXT.slice(0, n)}
         {!done && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-brand" />}

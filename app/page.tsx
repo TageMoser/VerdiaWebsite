@@ -20,7 +20,7 @@ const steps = [
   {
     icon: ClipboardCheck,
     title: 'Logge',
-    text: 'Hver forflytning registreres automatisk og oppsummeres for vakten.',
+    text: 'Hver forflytning registreres automatisk, og AI skriver vaktoppsummeringen.',
   },
 ]
 
@@ -119,12 +119,15 @@ export default function Page() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--hero-h)] hidden border-y border-black/5 bg-white lg:block" />
           <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-10">
             <div>
-              <div className="pb-24 pt-10 lg:h-[var(--hero-h)] lg:pb-0 lg:pt-12">
+              <div className="pb-12 pt-8 lg:h-[var(--hero-h)] lg:pb-0 lg:pt-12">
                 <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
-                <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+                <h1 className="mt-5 max-w-2xl text-[2.35rem] sm:text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
                   <Words text="Mindre tid på dokumentasjon." start={1} />{' '}
-                  <Words text="Mer tid til brukerne." start={5} />
+                  <span className="block sm:inline">
+                    <Words text="Mer tid til brukerne." start={5} />
+                  </span>
                 </h1>
+                <div className="hidden lg:block">
                 <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
                   SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og minner personalet etter planen sykepleieren har satt.
                 </p>
@@ -149,6 +152,7 @@ export default function Page() {
                     </div>
                   ))}
                 </dl>
+                </div>
               </div>
 
               <div id="slik-virker-det" className="scroll-mt-20 pb-6 lg:pb-[42vh] lg:pt-24">
@@ -175,6 +179,34 @@ export default function Page() {
                   </div>
                   {/* scroll room while the card is pinned */}
                   <div aria-hidden="true" className="h-[190vh]" />
+                </div>
+                {/* Narrow screens: the hero paragraph, buttons and key facts come after the demo,
+                    so the visual follows straight after the headline. */}
+                <div className="pb-10 pt-6 lg:hidden">
+                <p data-reveal className="max-w-xl text-lg leading-8 text-muted-foreground">
+                  SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og minner personalet etter planen sykepleieren har satt.
+                </p>
+                <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
+                  <a href="#kontakt" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
+                    Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                  <a href="#slik-virker-det" className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background active:scale-[0.97]">
+                    Slik virker det
+                  </a>
+                </div>
+                <dl data-reveal className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t sm:gap-6 border-black/10 pt-6">
+                  {[
+                    ['< 5 mm', 'tynn matte'],
+                    ['Stol og seng', 'én oversikt'],
+                    ['Lokalt', 'ingen sky'],
+                  ].map(([v, l]) => (
+                    <div key={l}>
+                      <dt className="sr-only">{l}</dt>
+                      <dd className="whitespace-nowrap font-serif text-lg tracking-tight sm:text-2xl">{v}</dd>
+                      <dd className="text-sm text-muted-foreground">{l}</dd>
+                    </div>
+                  ))}
+                </dl>
                 </div>
                 <div className="hidden lg:block">
                 <Eyebrow>Slik virker det</Eyebrow>
@@ -256,6 +288,7 @@ export default function Page() {
               <div className="flex items-center gap-3">
                 <Sparkles className="size-5 text-brand" />
                 <p className="font-semibold">Vaktoppsummering, natt</p>
+                <span className="ml-auto rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
               </div>
               <ul data-stagger className="mt-5 flex flex-col gap-3 text-sm leading-6">
                 {[

@@ -47,18 +47,18 @@
 
 :root {
   color-scheme: light;
-  --background: #F5F6F3;
-  --foreground: oklch(0.21 0.02 250);
+  --background: #F7F8FA;
+  --foreground: #20372E;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 250);
+  --card-foreground: #20372E;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 250);
+  --popover-foreground: #20372E;
   --primary: oklch(0.55 0.07 175);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.95 0.004 240);
   --secondary-foreground: oklch(0.28 0.02 250);
   --muted: oklch(0.95 0.004 240);
-  --muted-foreground: oklch(0.52 0.02 250);
+  --muted-foreground: #68716D;
   --accent: oklch(0.55 0.07 175);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -73,11 +73,11 @@
   --radius: 0.75rem;
 
   /* Brand palette */
-  --ink: oklch(0.2 0.025 220);
-  --brand: oklch(0.55 0.09 170);
-  --brand-strong: oklch(0.45 0.08 175);
-  --brand-soft: oklch(0.94 0.03 170);
-  --hero: oklch(0.2 0.025 220);
+  --ink: #1F3A2E;
+  --brand: #3E9D62;
+  --brand-strong: #2F7D4D;
+  --brand-soft: #E0EEE5;
+  --hero: #1F3A2E;
   --hero-foreground: oklch(0.97 0.005 240);
   --hero-muted: oklch(0.72 0.02 250);
 
@@ -134,7 +134,8 @@
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-tinos), Georgia, serif;
 }
 
 @layer base {
@@ -142,8 +143,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-background text-foreground font-sans antialiased;
   }
   ::selection {
     background: var(--brand);
@@ -166,8 +166,8 @@
 /* Soft grid texture for light panels */
 .sensor-grid-light {
   background-image:
-    linear-gradient(oklch(0.2 0.025 220 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.2 0.025 220 / 5%) 1px, transparent 1px);
+    linear-gradient(rgb(32 55 46 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(32 55 46 / 5%) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 

@@ -102,10 +102,7 @@ export default function Page() {
           <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-28 lg:pt-24">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1.5 text-xs font-medium text-brand-strong">
-                <span className="size-1.5 rounded-full bg-brand" /> Pilotprosjekter i norske kommuner
-              </span>
-              <h1 className="mt-6 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+              <h1 className="max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
                 Mindre tid på dokumentasjon. <span className="text-muted-foreground">Mer tid til brukerne.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">

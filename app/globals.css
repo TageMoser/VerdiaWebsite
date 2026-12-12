@@ -189,15 +189,20 @@ html {
 .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
 /* ---------- Motion (Granola-style: fade up, blur to sharp, stagger) ---------- */
+/* How soft the fade-ins start. Toned down a little, and more on phones where it reads as out of focus. */
+:root { --blur-in: 11px; --blur-reveal: 9px; --rise-in: 70px; }
+@media (max-width: 640px) {
+  :root { --blur-in: 7px; --blur-reveal: 5px; --rise-in: 48px; }
+}
 :root { --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1); }
 
 /* Hero intro on load */
 @keyframes intro-up {
-  from { opacity: 0; transform: translateY(40px); filter: blur(14px); }
+  from { opacity: 0; transform: translateY(40px); filter: blur(var(--blur-in)); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 @keyframes intro-right {
-  from { opacity: 0; transform: translateX(80px) rotate(2deg) scale(0.94); filter: blur(14px); }
+  from { opacity: 0; transform: translateX(80px) rotate(2deg) scale(0.94); filter: blur(var(--blur-in)); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -212,7 +217,7 @@ html {
 
 /* Scroll reveals. Hidden only once JS runs, so content never stays invisible.
    The transition is only on the way in, so nothing fades out on load. */
-.motion-ready [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(70px) scale(0.96); filter: blur(12px); }
+.motion-ready [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(var(--rise-in)) scale(0.96); filter: blur(var(--blur-reveal)); }
 .motion-ready [data-reveal].is-in {
   transition:
     opacity 1.2s var(--ease-out-soft),

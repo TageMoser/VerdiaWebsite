@@ -73,6 +73,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         const d = Math.abs(r.top + r.height / 2 - vh / 2)
         // a step is fully lit near the middle of the viewport and fades over about its own height
         target[i + 1] = 1 - clamp((d - r.height * 0.2) / (r.height * 0.6))
+        // the last step stays lit once it has passed the middle, so its summary can finish typing
+        if (i === stepEls.length - 1 && r.top + r.height / 2 < vh / 2) target[i + 1] = 1
       })
     }
 

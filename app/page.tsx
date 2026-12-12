@@ -159,7 +159,7 @@ export default function Page() {
                 <SeatDemo />
               </div>
 
-              <div id="slik-virker-det" className="pb-20 lg:pb-[30vh] lg:pt-24">
+              <div id="slik-virker-det" className="pb-20 lg:pb-[42vh] lg:pt-24">
                 <Eyebrow>Slik virker det</Eyebrow>
                 <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
                 <p data-reveal className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">

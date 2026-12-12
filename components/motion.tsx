@@ -26,7 +26,7 @@ export function Motion() {
             el.classList.add('is-in')
             io.unobserve(el)
             // Once revealed, drop the stagger delay so hover effects respond instantly.
-            window.setTimeout(() => el.classList.add('revealed'), 1600)
+            window.setTimeout(() => el.classList.add('revealed'), 2600)
           }
         }
       },

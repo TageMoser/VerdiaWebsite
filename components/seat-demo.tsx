@@ -206,7 +206,7 @@ export function SeatDemo() {
       <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_0.9fr]">
         <div>
           <div className="relative mt-5">
-            <canvas ref={canvasRef} className="aspect-square w-full rounded-2xl bg-background" aria-label={`Simulert trykkbilde, stilling: ${POSTURES[posture].label}`} role="img" />
+            <canvas ref={canvasRef} data-focus="0" className="aspect-square w-full rounded-2xl bg-background" aria-label={`Simulert trykkbilde, stilling: ${POSTURES[posture].label}`} role="img" />
             <span className="absolute left-1/2 -top-5 -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/40">Front</span>
           </div>
           <div className="mt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
@@ -225,12 +225,12 @@ export function SeatDemo() {
             </div>
             <p className="mt-2 text-[11px] text-muted-foreground">Plan satt av sykepleier: hver 2. time</p>
           </div>
-          <div className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${status.cls}`}>{status.text}</div>
+          <div data-focus="1" className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${status.cls}`}>{status.text}</div>
           <div className="rounded-2xl bg-background p-4">
             <p className="text-xs text-muted-foreground">Stilling nå</p>
             <p className="mt-1 font-semibold">{POSTURES[posture].label}</p>
           </div>
-          <div className="rounded-2xl border border-dashed border-border p-4">
+          <div data-focus="2" className="rounded-2xl border border-dashed border-border p-4">
             <p className="text-xs text-muted-foreground">Logg (automatisk)</p>
             <ul className="mt-2 flex flex-col gap-1.5 text-sm">
               {log.map((e, i) => (

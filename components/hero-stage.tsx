@@ -1,0 +1,268 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { Bell, ClipboardCheck, Layers, Sparkles } from 'lucide-react'
+
+// Scroll scene for the hero visual (desktop). The demo card stays in view while
+// the page scrolls from the hero into "Slik virker det":
+// 1. Leaving the hero, the coloured panels behind the card slide apart at
+//    different speeds and fade, and the card settles slightly smaller.
+// 2. Each step on the left (Måle, Varsle, Logge) lights up its part of the card
+//    with a ring and a label, and the step text itself fades in and out.
+// Values are eased toward the scroll position every frame so it stays smooth.
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
+const ease = (t: number) => t * t * (3 - 2 * t)
+
+// One highlight per step. Rings are measured from the [data-focus] elements inside the demo.
+const focus = [
+  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', label: 'left-[-3.5rem]', from: [-60, 0] },
+  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', label: 'right-[-3rem]', from: [60, 0] },
+  { icon: ClipboardCheck, title: 'Forflytning logget', text: 'Automatisk, med tidspunkt', label: 'right-[-2.5rem]', from: [0, 60] },
+] as const
+
+export function HeroStage({ children }: { children: React.ReactNode }) {
+  const [writing, setWriting] = useState(false)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([])
+  const ringRefs = useRef<(HTMLDivElement | null)[]>([])
+  const labelRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const stage = stageRef.current
+    const card = cardRef.current
+    const scene = stage?.closest('[data-scene]') as HTMLElement | null
+    if (!stage || !card || !scene) return
+    const stepEls = Array.from(scene.querySelectorAll<HTMLElement>('[data-step]'))
+    const wide = window.matchMedia('(min-width: 1024px)')
+
+    // targets and eased values: [hero progress, step 0, step 1, step 2]
+    const target = [0, 0, 0, 0]
+    const cur = [0, 0, 0, 0]
+    let raf = 0
+    let writing = false
+
+    // Place each ring on its [data-focus] element, and its label just below it.
+    const layout = () => {
+      const cr = card.getBoundingClientRect()
+      const s = cr.width / card.offsetWidth || 1
+      focus.forEach((_, i) => {
+        const el = card.querySelector<HTMLElement>(`[data-focus="${i}"]`)
+        const ring = ringRefs.current[i]
+        const label = labelRefs.current[i]
+        if (!el || !ring) return
+        const r = el.getBoundingClientRect()
+        const pad = 6
+        const top = (r.top - cr.top) / s - pad
+        const height = r.height / s + pad * 2
+        ring.style.left = `${(r.left - cr.left) / s - pad}px`
+        ring.style.top = `${top}px`
+        ring.style.width = `${r.width / s + pad * 2}px`
+        ring.style.height = `${height}px`
+        if (label && i < 2) label.style.top = `${top + height + 12}px`
+      })
+    }
+
+    const measure = () => {
+      const vh = window.innerHeight
+      target[0] = clamp(-scene.getBoundingClientRect().top / (vh * 0.85))
+      stepEls.forEach((el, i) => {
+        const r = el.getBoundingClientRect()
+        const d = Math.abs(r.top + r.height / 2 - vh / 2)
+        // a step is fully lit near the middle of the viewport and fades over about its own height
+        target[i + 1] = 1 - clamp((d - r.height * 0.2) / (r.height * 0.6))
+        // the last step stays lit once it has passed the middle, so its summary can finish typing
+        if (i === stepEls.length - 1 && r.top + r.height / 2 < vh / 2) target[i + 1] = 1
+      })
+    }
+
+    // Panels behind the card: [x, y] travel in px and rotation as the hero scrolls away.
+    const panelMove = [
+      [-90, 260, -8],
+      [120, -300, 10],
+      [60, 340, 6],
+    ]
+
+    const apply = () => {
+      const p = ease(cur[0])
+      card.style.transform = `translate3d(0, ${lerp(0, -10, p)}px, 0) scale(${lerp(1, 0.9, p)})`
+      panelRefs.current.forEach((el, i) => {
+        if (!el) return
+        const [x, y, r] = panelMove[i]
+        el.style.transform = `translate3d(${x * p}px, ${y * p}px, 0) rotate(${r * p}deg) scale(${lerp(1, 0.8, p)})`
+        el.style.opacity = String(1 - clamp((cur[0] - 0.35) / 0.55))
+      })
+      focus.forEach((f, i) => {
+        const k = ease(cur[i + 1])
+        const ring = ringRefs.current[i]
+        const label = labelRefs.current[i]
+        if (ring) {
+          ring.style.opacity = String(k)
+          ring.style.transform = `scale(${lerp(1.12, 1, k)})`
+        }
+        if (label) {
+          label.style.opacity = String(k)
+          label.style.transform = `translate3d(${lerp(f.from[0], 0, k)}px, ${lerp(f.from[1], 0, k)}px, 0) scale(${lerp(0.9, 1, k)})`
+        }
+        if (i === 2) {
+          if (cur[3] > 0.6 && !writing) setWriting((writing = true))
+          else if (cur[3] < 0.12 && writing) setWriting((writing = false))
+        }
+        const step = stepEls[i]
+        if (step) {
+          step.style.opacity = String(lerp(0.22, 1, k))
+          step.style.transform = `translate3d(0, ${lerp(24, 0, k)}px, 0)`
+        }
+      })
+    }
+
+    const reset = () => {
+      stepEls.forEach((el) => {
+        el.style.opacity = ''
+        el.style.transform = ''
+      })
+    }
+
+    const tick = () => {
+      let moving = false
+      for (let i = 0; i < cur.length; i++) {
+        cur[i] += (target[i] - cur[i]) * 0.11
+        if (Math.abs(target[i] - cur[i]) < 0.0008) cur[i] = target[i]
+        else moving = true
+      }
+      apply()
+      raf = moving ? requestAnimationFrame(tick) : 0
+    }
+    const kick = () => {
+      if (!wide.matches) {
+        reset()
+        return
+      }
+      measure()
+      layout()
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+
+    kick()
+    window.addEventListener('scroll', kick, { passive: true })
+    window.addEventListener('resize', kick)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', kick)
+      window.removeEventListener('resize', kick)
+      reset()
+    }
+  }, [])
+
+  const panels = [
+    'left-[-7%] top-[14%] h-[78%] w-[46%] bg-brand',
+    'right-[-9%] top-[-9%] h-[84%] w-[62%] bg-ink sensor-grid',
+    'right-[-5%] bottom-[-12%] h-[40%] w-[58%] bg-brand-soft sensor-grid-light',
+  ]
+
+  return (
+    <div ref={stageRef} className="relative">
+      {panels.map((cls, i) => (
+        <div
+          key={i}
+          ref={(el) => {
+            panelRefs.current[i] = el
+          }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute rounded-[1.75rem] will-change-transform ${cls}`}
+        />
+      ))}
+      <div ref={cardRef} className="relative origin-center will-change-transform">
+        {children}
+        {focus.map((f, i) => (
+          <div
+            key={f.title}
+            ref={(el) => {
+              ringRefs.current[i] = el
+            }}
+            aria-hidden="true"
+            className={`pointer-events-none absolute rounded-2xl opacity-0 shadow-[0_0_0_3px_var(--brand),0_0_0_10px_rgb(62_157_98/0.18)] will-change-transform`}
+          />
+        ))}
+        {focus.map(({ icon: Icon, title, text, label }, i) =>
+          i === 2 ? (
+            <div
+              key={title}
+              ref={(el) => {
+                labelRefs.current[i] = el
+              }}
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[-2.5rem] left-[-3.5rem] z-10 w-[21rem] rounded-2xl bg-white p-5 opacity-0 shadow-[0_24px_60px_-18px_rgb(32_55_46/0.45)] ring-1 ring-black/5 will-change-transform"
+            >
+              <ShiftSummary active={writing} />
+            </div>
+          ) : (
+          <div
+            key={title}
+            ref={(el) => {
+              labelRefs.current[i] = el
+            }}
+            aria-hidden="true"
+            className={`pointer-events-none absolute z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 opacity-0 shadow-[0_20px_50px_-18px_rgb(32_55_46/0.4)] ring-1 ring-black/5 will-change-transform ${label}`}
+          >
+            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand-strong">
+              <Icon className="size-[18px]" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold leading-5">{title}</span>
+              <span className="block text-xs text-muted-foreground">{text}</span>
+            </span>
+          </div>
+          ),
+        )}
+      </div>
+    </div>
+  )
+}
+
+// The write-up the software produces from the automatic log, typed out while the
+// "Logge" step is in view. Simulated data, like the demo it sits on.
+const SUMMARY = [
+  '4 forflytninger registrert: 05:12, 07:04, 09:10 og 11:15.',
+  'Lengste tid i samme stilling: 2 t 05 min.',
+  'Påminnelse sendt 1 gang, etter planen.',
+]
+const SUMMARY_TEXT = SUMMARY.join('\n')
+
+function ShiftSummary({ active }: { active: boolean }) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!active) {
+      setN(0)
+      return
+    }
+    const id = window.setInterval(() => {
+      setN((v) => {
+        if (v >= SUMMARY_TEXT.length) {
+          window.clearInterval(id)
+          return v
+        }
+        return v + 1
+      })
+    }, 28)
+    return () => window.clearInterval(id)
+  }, [active])
+  const done = n >= SUMMARY_TEXT.length
+  return (
+    <>
+      <div className="flex items-center gap-2">
+        <Sparkles className="size-4 text-brand" />
+        <span className="text-sm font-semibold">Vaktoppsummering</span>
+        <span className="ml-auto text-[11px] text-muted-foreground">Rom 22 · Stol A</span>
+      </div>
+      <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'Skrevet fra loggen' : 'Skriver fra loggen …'}</p>
+      <p className="mt-3 min-h-[7.5rem] whitespace-pre-line text-sm leading-6">
+        {SUMMARY_TEXT.slice(0, n)}
+        {!done && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-brand" />}
+      </p>
+      <p className="mt-2 text-[10px] text-muted-foreground">Illustrasjon med simulerte data</p>
+    </>
+  )
+}

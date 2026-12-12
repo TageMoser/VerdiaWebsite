@@ -102,20 +102,20 @@ export default function Page() {
           <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-28 lg:pt-24">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-muted-foreground ring-1 ring-black/5">
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1.5 text-xs font-medium text-brand-strong">
                 <span className="size-1.5 rounded-full bg-brand" /> Pilotprosjekter i norske kommuner
               </span>
-              <h1 className="mt-6 max-w-2xl text-5xl font-semibold leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
-                Mindre tid på dokumentasjon. <span className="text-brand">Mer tid til brukerne.</span>
+              <h1 className="mt-6 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
+                Mindre tid på dokumentasjon. <span className="text-muted-foreground">Mer tid til brukerne.</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
                 En sensormatte tynnere enn 5 mm i rullestol og seng logger hver forflytning automatisk og viser tiden siden siste forflytning. Påminnelser følger planen sykepleieren har satt, og går gjennom pasientvarslingen dere allerede har.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:bg-brand-strong">
+                <a href="#kontakt" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong">
                   Bli med i en pilot <ArrowRight className="size-4" />
                 </a>
-                <a href="#slik-virker-det" className="inline-flex items-center gap-2 rounded-full px-5 py-3.5 font-semibold text-foreground ring-1 ring-black/10 transition hover:bg-white">
+                <a href="#slik-virker-det" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background">
                   Slik virker det
                 </a>
               </div>
@@ -127,7 +127,7 @@ export default function Page() {
                 ].map(([v, l]) => (
                   <div key={l}>
                     <dt className="sr-only">{l}</dt>
-                    <dd className="text-2xl font-semibold tracking-tight">{v}</dd>
+                    <dd className="font-serif text-2xl tracking-tight">{v}</dd>
                     <dd className="text-sm text-muted-foreground">{l}</dd>
                   </div>
                 ))}
@@ -142,7 +142,7 @@ export default function Page() {
           <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
             <div className="max-w-2xl">
               <Eyebrow>Slik virker det</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
+              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
                 Matten støtter rutinene for forflytning. Personalet har ansvaret og følger planen sykepleieren har satt, matten gjør det lettere å holde oversikt og sparer tid på dokumentasjon.
               </p>
@@ -156,7 +156,7 @@ export default function Page() {
                     </span>
                     <span className="text-sm font-semibold tabular-nums text-muted-foreground">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-8 text-2xl font-semibold tracking-tight">{title}</h3>
+                  <h3 className="mt-8 text-2xl font-medium tracking-tight">{title}</h3>
                   <p className="mt-3 leading-7 text-muted-foreground">{text}</p>
                 </article>
               ))}
@@ -168,7 +168,7 @@ export default function Page() {
         <section id="tid" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
           <div className="max-w-2xl">
             <Eyebrow>Hva dere sparer</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
+            <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
             <p className="mt-5 text-lg leading-8 text-muted-foreground">
               Snuskjema på papir, runder for å sjekke og varsler fra enda et system tar tid. Matten tar seg av registreringen, så personalet kan bruke tiden på brukerne. Hvor mye tid det sparer, måler vi i pilotene.
             </p>
@@ -185,7 +185,7 @@ export default function Page() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
                     <I className="size-6" />
                   </span>
-                  <h3 className="mt-8 text-xl font-semibold tracking-tight">{t as string}</h3>
+                  <h3 className="mt-8 text-xl font-medium tracking-tight">{t as string}</h3>
                   <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
                 </article>
               )
@@ -198,7 +198,7 @@ export default function Page() {
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1fr_1fr] lg:px-10">
             <div>
               <Eyebrow>AI som rapporterer fakta</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Programvaren gjør registreringen, personalet tar beslutningene</h2>
+              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Programvaren gjør registreringen, personalet tar beslutningene</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
                 Algoritmer kjenner automatisk igjen stillingsendringer og forflytninger fra trykkbildet, og lager en kort oppsummering av vakten. Løsningen beregner ikke risiko og stiller ingen diagnose.
               </p>
@@ -230,7 +230,7 @@ export default function Page() {
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
             <div>
               <Eyebrow>Produktet</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
+              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
                 Matten legges oppå eksisterende rullestolpute, komfortstol eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
               </p>
@@ -263,7 +263,7 @@ export default function Page() {
             </div>
             <div className="order-1 lg:order-2">
               <Eyebrow>For personalet</Eyebrow>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Én oversikt over hvem som snart skal flyttes</h2>
+              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Én oversikt over hvem som snart skal flyttes</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
                 Se trykkfordeling og tid i samme stilling for alle brukerne på avdelingen samtidig. Sykepleieren setter forflytningsplanen for hver bruker.
               </p>
@@ -298,7 +298,7 @@ export default function Page() {
             <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
               <div>
                 <Eyebrow light>Personvern og datasikkerhet</Eyebrow>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Dataene forlater ikke deres nettverk</h2>
+                <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Dataene forlater ikke deres nettverk</h2>
                 <p className="mt-5 text-lg leading-8 text-white/70">
                   Vi vet at en ny løsning i helsetjenesten må godkjennes av IT-ansvarlig og personvernombud før den tas i bruk. Derfor er personvern en del av designet, ikke et tillegg.
                 </p>
@@ -307,7 +307,7 @@ export default function Page() {
                 {privacy.map(({ icon: Icon, title, text }) => (
                   <article key={title} className="rounded-3xl bg-white/[0.04] p-7 ring-1 ring-white/10">
                     <Icon className="size-6 text-[oklch(0.78_0.09_170)]" />
-                    <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                    <h3 className="mt-5 text-lg font-medium">{title}</h3>
                     <p className="mt-2 leading-7 text-white/65">{text}</p>
                   </article>
                 ))}
@@ -321,14 +321,14 @@ export default function Page() {
           <div className="grid gap-6 md:grid-cols-2">
             <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
               <Plug className="size-7 text-brand" />
-              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Varsler gjennom alarmsystemet dere har</h2>
+              <h2 className="mt-6 text-2xl font-serif font-normal tracking-tight md:text-3xl">Varsler gjennom alarmsystemet dere har</h2>
               <p className="mt-4 leading-7 text-muted-foreground">
                 Påminnelser sendes gjennom pasientvarslingen avdelingen allerede bruker, for eksempel via velferdsteknologisk knutepunkt (VKP), så personalet slipper en ny app å følge med på. Loggen skal inn i journalsystemet der kommunen åpner for det.
               </p>
             </article>
             <article className="rounded-[2rem] bg-white p-9 ring-1 ring-black/5 md:p-12">
               <Feather className="size-7 text-brand" />
-              <h2 className="mt-6 text-2xl font-semibold tracking-tight md:text-3xl">Laget for å ikke merkes</h2>
+              <h2 className="mt-6 text-2xl font-serif font-normal tracking-tight md:text-3xl">Laget for å ikke merkes</h2>
               <p className="mt-4 leading-7 text-muted-foreground">
                 Under 5 mm og med pustende toppstoff. Hvordan matten påvirker komfort og trykkavlastende puter, måler vi systematisk i pilotene.
               </p>
@@ -342,7 +342,7 @@ export default function Page() {
             <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
               <div>
                 <Eyebrow>Pilot</Eyebrow>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-5xl">Liten innsats for avdelingen</h2>
+                <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Liten innsats for avdelingen</h2>
                 <p className="mt-5 text-lg leading-8 text-muted-foreground">
                   Vi starter med noen få brukere som sitter mange timer i rullestol eller komfortstol. Fagsykepleier og pleiere er med fra første dag.
                 </p>
@@ -355,7 +355,7 @@ export default function Page() {
                   <li key={t} className="flex gap-6 rounded-3xl bg-background p-6 ring-1 ring-black/5">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{i + 1}</span>
                     <div>
-                      <h3 className="font-semibold">{t}</h3>
+                      <h3 className="font-medium">{t}</h3>
                       <p className="mt-1 leading-7 text-muted-foreground">{d}</p>
                     </div>
                   </li>
@@ -369,7 +369,7 @@ export default function Page() {
         <section id="sporsmal" className="mx-auto max-w-4xl px-6 py-24 lg:px-10">
           <div className="text-center">
             <Eyebrow>Spørsmål</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">Det vi ofte blir spurt om</h2>
+            <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight md:text-5xl">Det vi ofte blir spurt om</h2>
           </div>
           <div className="mt-12 divide-y divide-black/10 border-y border-black/10">
             {faq.map(([q, a]) => (
@@ -390,7 +390,7 @@ export default function Page() {
             <div className="sensor-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)]" />
             <div className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <h2 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">Vil dere teste det på egen avdeling?</h2>
+                <h2 className="text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Vil dere teste det på egen avdeling?</h2>
                 <p className="mt-4 text-lg text-white/80">Ta kontakt, så sender vi konseptet og setter opp et møte med dere, IT-ansvarlig og personvernombud.</p>
               </div>
               <div className="flex flex-col gap-3">

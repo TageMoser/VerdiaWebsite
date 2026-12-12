@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { SeatDemo } from '@/components/seat-demo'
 import { StaffOverview } from '@/components/staff-overview'
 import { Motion } from '@/components/motion'
+import { HeroStage } from '@/components/hero-stage'
 
 const steps = [
   {
@@ -113,9 +114,10 @@ export default function Page() {
       <Motion />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden">
+        <section data-hero-pin className="relative lg:h-[175vh]">
+          <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:overflow-hidden">
           <div className="sensor-grid-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-28 lg:pt-24">
+          <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-0 lg:pt-20">
             <div>
               <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
               <h1 className="mt-5 max-w-2xl text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
@@ -150,8 +152,11 @@ export default function Page() {
               </dl>
             </div>
             <div className="intro intro-scale" style={{ '--d': '400ms' } as React.CSSProperties}>
-              <SeatDemo />
+              <HeroStage>
+                <SeatDemo />
+              </HeroStage>
             </div>
+          </div>
           </div>
         </section>
 

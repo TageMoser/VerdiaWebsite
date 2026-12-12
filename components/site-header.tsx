@@ -2,8 +2,8 @@ import { BrandMark } from '@/components/brand-mark'
 
 const nav = [
   ['Slik virker det', '#slik-virker-det'],
-  ['Tid spart', '#tid'],
   ['Produktet', '#produkt'],
+  ['Tid spart', '#tid'],
   ['Personvern', '#personvern'],
   ['Pilot', '#pilot'],
 ]

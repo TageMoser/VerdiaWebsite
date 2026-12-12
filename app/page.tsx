@@ -162,32 +162,33 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Time saved */}
-        <section id="tid" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-          <div className="max-w-2xl">
-            <Eyebrow>Hva dere sparer</Eyebrow>
-            <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
-            <p className="mt-5 text-lg leading-8 text-muted-foreground">
-              Snuskjema på papir, runder for å sjekke og varsler fra enda et system tar tid. Matten tar seg av registreringen, så personalet kan bruke tiden på brukerne. Hvor mye tid det sparer, måler vi i pilotene.
-            </p>
-          </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {[
-              [ClipboardCheck, 'Dokumentasjon uten ekstra klikk', 'Hver forflytning registreres automatisk med tidspunkt. Ingen snuskjema å fylle ut i etterkant.'],
-              [Moon, 'Bedre grunnlag om natten', 'Med sengeversjonen ser nattevakten om brukeren har endret stilling på egen hånd siden forrige runde. Personalet vurderer selv om det trengs en ny forflytning.'],
-              [Bell, 'Ett system å følge med på', 'Påminnelser kommer i pasientvarslingen dere allerede bruker, ikke i en ny app.'],
-            ].map(([Icon, t, d]) => {
-              const I = Icon as typeof Bell
-              return (
-                <article key={t as string} className="rounded-3xl bg-white p-8 ring-1 ring-black/5">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
-                    <I className="size-6" />
+        {/* Product */}
+        <section id="produkt" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+            <div>
+              <Eyebrow>Produktet</Eyebrow>
+              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Matten legges oppå eksisterende rullestolpute, komfortstol eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
+              </p>
+              <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
+                {layers.map(([title, d], i) => (
+                  <li key={title} className="flex items-baseline gap-5 py-4">
+                    <span className="w-6 text-sm font-semibold tabular-nums text-brand">{i + 1}</span>
+                    <span className="flex-1 font-semibold">{title}</span>
+                    <span className="text-right text-sm text-muted-foreground">{d}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 flex flex-wrap gap-3 text-sm">
+                {['Montert høyde under 5 mm', 'Rullestol, komfortstol og seng', 'Selvtest varsler ved sensorfeil'].map((t) => (
+                  <span key={t} className="rounded-full bg-white px-4 py-2 font-medium ring-1 ring-black/5">
+                    {t}
                   </span>
-                  <h3 className="mt-8 text-xl font-medium tracking-tight">{t as string}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
-                </article>
-              )
-            })}
+                ))}
+              </div>
+            </div>
+            <Image src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1123} className="h-auto w-full" />
           </div>
         </section>
 
@@ -223,33 +224,32 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Product */}
-        <section id="produkt" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
-            <div>
-              <Eyebrow>Produktet</Eyebrow>
-              <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
-              <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                Matten legges oppå eksisterende rullestolpute, komfortstol eller madrass. Den er laget for å ikke merkes, og for å fungere sammen med trykkavlastende puter.
-              </p>
-              <ol className="mt-10 divide-y divide-black/10 border-y border-black/10">
-                {layers.map(([title, d], i) => (
-                  <li key={title} className="flex items-baseline gap-5 py-4">
-                    <span className="w-6 text-sm font-semibold tabular-nums text-brand">{i + 1}</span>
-                    <span className="flex-1 font-semibold">{title}</span>
-                    <span className="text-right text-sm text-muted-foreground">{d}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-8 flex flex-wrap gap-3 text-sm">
-                {['Montert høyde under 5 mm', 'Rullestol, komfortstol og seng', 'Selvtest varsler ved sensorfeil'].map((t) => (
-                  <span key={t} className="rounded-full bg-white px-4 py-2 font-medium ring-1 ring-black/5">
-                    {t}
+        {/* Time saved */}
+        <section id="tid" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <div className="max-w-2xl">
+            <Eyebrow>Hva dere sparer</Eyebrow>
+            <h2 className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
+            <p className="mt-5 text-lg leading-8 text-muted-foreground">
+              Snuskjema på papir, runder for å sjekke og varsler fra enda et system tar tid. Matten tar seg av registreringen, så personalet kan bruke tiden på brukerne. Hvor mye tid det sparer, måler vi i pilotene.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {[
+              [ClipboardCheck, 'Dokumentasjon uten ekstra klikk', 'Hver forflytning registreres automatisk med tidspunkt. Ingen snuskjema å fylle ut i etterkant.'],
+              [Moon, 'Bedre grunnlag om natten', 'Med sengeversjonen ser nattevakten om brukeren har endret stilling på egen hånd siden forrige runde. Personalet vurderer selv om det trengs en ny forflytning.'],
+              [Bell, 'Ett system å følge med på', 'Påminnelser kommer i pasientvarslingen dere allerede bruker, ikke i en ny app.'],
+            ].map(([Icon, t, d]) => {
+              const I = Icon as typeof Bell
+              return (
+                <article key={t as string} className="rounded-3xl bg-white p-8 ring-1 ring-black/5">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
+                    <I className="size-6" />
                   </span>
-                ))}
-              </div>
-            </div>
-            <Image src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1123} className="h-auto w-full" />
+                  <h3 className="mt-8 text-xl font-medium tracking-tight">{t as string}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
+                </article>
+              )
+            })}
           </div>
         </section>
 

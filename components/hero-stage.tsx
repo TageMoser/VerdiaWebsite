@@ -43,6 +43,7 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
     const track = stage.closest('[data-track]') as HTMLElement | null
     const pin = stage.closest('[data-pin]') as HTMLElement | null
     const fit = stage.closest('[data-fit]') as HTMLElement | null
+    const texts = track?.querySelector<HTMLElement>('[data-msteps]') ?? null
     if (narrow && (!track || !pin || !fit)) return
     const stepEls = Array.from(narrow ? track!.querySelectorAll<HTMLElement>('[data-mstep]') : scene.querySelectorAll<HTMLElement>('[data-step]'))
     const wide = window.matchMedia('(min-width: 1024px)')
@@ -58,7 +59,9 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
       if (narrow) {
         // shrink the card so it and the tallest step text fit under the header together
         const textH = Math.max(...stepEls.map((el) => el.offsetHeight), 0)
-        const avail = pin!.clientHeight - textH - 52
+        const pinTop = parseFloat(getComputedStyle(pin!).top) || 0
+        const avail = window.innerHeight - pinTop - textH - 60
+        if (texts) texts.style.height = `${textH}px`
         const k = clamp(avail / stage.offsetHeight, 0.5, 1)
         stage.style.transformOrigin = 'top center'
         stage.style.transform = `scale(${k})`

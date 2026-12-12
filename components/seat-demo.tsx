@@ -97,7 +97,8 @@ function fmtClock(min: number) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
 }
 
-export function SeatDemo() {
+// `compact` keeps the two-column layout on phones so the whole card fits in a pinned scroll scene.
+export function SeatDemo({ compact = false }: { compact?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [clock, setClock] = useState(8 * 60 + 40) // simulated time of day, minutes
   const [since, setSince] = useState(96) // minutes since last repositioning
@@ -191,7 +192,7 @@ export function SeatDemo() {
       : { text: 'Innenfor planen', cls: 'bg-brand-soft text-brand-strong', bar: 'bg-brand' }
 
   return (
-    <div className="relative rounded-[2rem] bg-white p-5 shadow-[0_30px_80px_-30px_rgb(20_40_50/0.35)] ring-1 ring-black/5 sm:p-6">
+    <div className={`relative rounded-[2rem] bg-white shadow-[0_30px_80px_-30px_rgb(20_40_50/0.35)] ring-1 ring-black/5 sm:p-6 ${compact ? 'p-4' : 'p-5'}`}>
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Rom 22 · Stol A</p>
@@ -203,7 +204,7 @@ export function SeatDemo() {
         </span>
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_0.9fr]">
+      <div className={compact ? 'mt-4 grid grid-cols-[1fr_0.95fr] gap-3 sm:mt-5 sm:grid-cols-[1fr_0.9fr] sm:gap-5' : 'mt-5 grid gap-5 sm:grid-cols-[1fr_0.9fr]'}>
         <div>
           <div className="relative mt-5">
             <canvas ref={canvasRef} data-focus="0" className="aspect-square w-full rounded-2xl bg-background" aria-label={`Simulert trykkbilde, stilling: ${POSTURES[posture].label}`} role="img" />
@@ -216,27 +217,34 @@ export function SeatDemo() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <div className="rounded-2xl bg-background p-4">
+        <div className={`flex flex-col ${compact ? 'gap-2 sm:gap-3' : 'gap-3'}`}>
+          <div className={`rounded-2xl bg-background ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
             <p className="text-xs text-muted-foreground">Tid siden forflytning</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight">{fmtDuration(since)}</p>
+            <p className={`mt-1 font-semibold tabular-nums tracking-tight ${compact ? 'text-xl sm:text-3xl' : 'text-3xl'}`}>{fmtDuration(since)}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/5">
               <div className={`h-full rounded-full transition-all duration-700 ${status.bar}`} style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-2 text-[11px] text-muted-foreground">Plan satt av sykepleier: hver 2. time</p>
+            <p className={`mt-2 text-[11px] text-muted-foreground ${compact ? 'hidden sm:block' : ''}`}>Plan satt av sykepleier: hver 2. time</p>
           </div>
-          <div data-focus="1" className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${status.cls}`}>{status.text}</div>
-          <div className="rounded-2xl bg-background p-4">
+          <div data-focus="1" className={`rounded-2xl font-semibold transition-colors ${compact ? 'px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm' : 'px-4 py-3 text-sm'} ${status.cls}`}>{status.text}</div>
+          <div className={`rounded-2xl bg-background p-4 ${compact ? 'hidden sm:block' : ''}`}>
             <p className="text-xs text-muted-foreground">Stilling nå</p>
             <p className="mt-1 font-semibold">{POSTURES[posture].label}</p>
           </div>
-          <div data-focus="2" className="rounded-2xl border border-dashed border-border p-4">
+          <div data-focus="2" className={`rounded-2xl border border-dashed border-border ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
             <p className="text-xs text-muted-foreground">Logg (automatisk)</p>
-            <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+            <ul className={`mt-2 flex flex-col gap-1.5 ${compact ? 'text-xs sm:text-sm' : 'text-sm'}`}>
               {log.map((e, i) => (
-                <li key={`${e.time}-${i}`} className="flex justify-between gap-3">
+                <li key={`${e.time}-${i}`} className={`justify-between gap-3 ${compact && i > 1 ? 'hidden sm:flex' : 'flex'}`}>
                   <span className="tabular-nums text-muted-foreground">{e.time}</span>
-                  <span>{e.text}</span>
+                  {compact ? (
+                    <>
+                      <span className="sm:hidden">{e.text.split(' ')[0]}</span>
+                      <span className="hidden sm:inline">{e.text}</span>
+                    </>
+                  ) : (
+                    <span>{e.text}</span>
+                  )}
                 </li>
               ))}
             </ul>

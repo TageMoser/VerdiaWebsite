@@ -10,6 +10,11 @@ import { Bell, ClipboardCheck, Layers, Sparkles } from 'lucide-react'
 // 2. Each step on the left (Måle, Varsle, Logge) lights up its part of the card
 //    with a ring and a label, and the step text itself fades in and out.
 // Values are eased toward the scroll position every frame so it stays smooth.
+//
+// `narrow` is the phone / tablet / half-screen version (below 1024 px). There the
+// card is pinned under the header inside a tall [data-track], the three step texts
+// ([data-mstep]) cross-fade beneath it as the track scrolls past, and the card is
+// scaled down if needed so card and text always fit the screen together.
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
@@ -17,12 +22,12 @@ const ease = (t: number) => t * t * (3 - 2 * t)
 
 // One highlight per step. Rings are measured from the [data-focus] elements inside the demo.
 const focus = [
-  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', label: 'left-[-3.5rem]', from: [-60, 0] },
-  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', label: 'right-[-3rem]', from: [60, 0] },
+  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', label: 'left-2 lg:left-[-3.5rem]', from: [-60, 0] },
+  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', label: 'right-2 lg:right-[-3rem]', from: [60, 0] },
   { icon: ClipboardCheck, title: 'Forflytning logget', text: 'Automatisk, med tidspunkt', label: 'right-[-2.5rem]', from: [0, 60] },
 ] as const
 
-export function HeroStage({ children }: { children: React.ReactNode }) {
+export function HeroStage({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
   const [writing, setWriting] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -35,7 +40,11 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
     const card = cardRef.current
     const scene = stage?.closest('[data-scene]') as HTMLElement | null
     if (!stage || !card || !scene) return
-    const stepEls = Array.from(scene.querySelectorAll<HTMLElement>('[data-step]'))
+    const track = stage.closest('[data-track]') as HTMLElement | null
+    const pin = stage.closest('[data-pin]') as HTMLElement | null
+    const fit = stage.closest('[data-fit]') as HTMLElement | null
+    if (narrow && (!track || !pin || !fit)) return
+    const stepEls = Array.from(narrow ? track!.querySelectorAll<HTMLElement>('[data-mstep]') : scene.querySelectorAll<HTMLElement>('[data-step]'))
     const wide = window.matchMedia('(min-width: 1024px)')
 
     // targets and eased values: [hero progress, step 0, step 1, step 2]
@@ -46,6 +55,15 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
 
     // Place each ring on its [data-focus] element, and its label just below it.
     const layout = () => {
+      if (narrow) {
+        // shrink the card so it and the tallest step text fit under the header together
+        const textH = Math.max(...stepEls.map((el) => el.offsetHeight), 0)
+        const avail = pin!.clientHeight - textH - 52
+        const k = clamp(avail / stage.offsetHeight, 0.5, 1)
+        stage.style.transformOrigin = 'top center'
+        stage.style.transform = `scale(${k})`
+        fit!.style.height = `${stage.offsetHeight * k}px`
+      }
       const cr = card.getBoundingClientRect()
       const s = cr.width / card.offsetWidth || 1
       focus.forEach((_, i) => {
@@ -62,11 +80,28 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         ring.style.width = `${r.width / s + pad * 2}px`
         ring.style.height = `${height}px`
         if (label && i < 2) label.style.top = `${top + height + 12}px`
+        // on narrow screens the summary sits just above the log box it is written from
+        if (label && i === 2 && narrow) label.style.bottom = `${card.offsetHeight - top + 10}px`
       })
     }
 
     const measure = () => {
       const vh = window.innerHeight
+      if (narrow) {
+        const tr = track!.getBoundingClientRect()
+        const pinTop = parseFloat(getComputedStyle(pin!).top) || 0
+        // panels slide apart while the card travels up to where it pins
+        target[0] = clamp(1 - (tr.top - pinTop) / (vh * 0.5))
+        // then the pinned stretch is split between the steps, with extra room for the last
+        const s = clamp((pinTop - tr.top) / Math.max(1, tr.height - pin!.offsetHeight)) * 3.5
+        stepEls.forEach((_, i) => {
+          let t = 1 - clamp((Math.abs(s - (i + 0.5)) - 0.38) / 0.14)
+          if (i === 0 && s < 0.5) t = clamp((target[0] - 0.55) / 0.45)
+          if (i === stepEls.length - 1 && s > i + 0.5) t = 1
+          target[i + 1] = t
+        })
+        return
+      }
       target[0] = clamp(-scene.getBoundingClientRect().top / (vh * 0.85))
       stepEls.forEach((el, i) => {
         const r = el.getBoundingClientRect()
@@ -87,11 +122,12 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
 
     const apply = () => {
       const p = ease(cur[0])
-      card.style.transform = `translate3d(0, ${lerp(0, -10, p)}px, 0) scale(${lerp(1, 0.9, p)})`
+      const m = narrow ? 0.5 : 1
+      card.style.transform = `translate3d(0, ${lerp(0, -10, p) * m}px, 0) scale(${lerp(1, narrow ? 0.96 : 0.9, p)})`
       panelRefs.current.forEach((el, i) => {
         if (!el) return
         const [x, y, r] = panelMove[i]
-        el.style.transform = `translate3d(${x * p}px, ${y * p}px, 0) rotate(${r * p}deg) scale(${lerp(1, 0.8, p)})`
+        el.style.transform = `translate3d(${x * p * m}px, ${y * p * m}px, 0) rotate(${r * p}deg) scale(${lerp(1, 0.8, p)})`
         el.style.opacity = String(1 - clamp((cur[0] - 0.35) / 0.55))
       })
       focus.forEach((f, i) => {
@@ -104,7 +140,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         }
         if (label) {
           label.style.opacity = String(k)
-          label.style.transform = `translate3d(${lerp(f.from[0], 0, k)}px, ${lerp(f.from[1], 0, k)}px, 0) scale(${lerp(0.9, 1, k)})`
+          label.style.transform = `translate3d(${lerp(f.from[0] * m, 0, k)}px, ${lerp(f.from[1] * m, 0, k)}px, 0) scale(${lerp(0.9, 1, k)})`
         }
         if (i === 2) {
           if (cur[3] > 0.6 && !writing) setWriting((writing = true))
@@ -112,8 +148,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
         }
         const step = stepEls[i]
         if (step) {
-          step.style.opacity = String(lerp(0.22, 1, k))
-          step.style.transform = `translate3d(0, ${lerp(24, 0, k)}px, 0)`
+          step.style.opacity = String(narrow ? k : lerp(0.22, 1, k))
+          step.style.transform = `translate3d(0, ${lerp(narrow ? 18 : 24, 0, k)}px, 0)`
         }
       })
     }
@@ -136,8 +172,8 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
       raf = moving ? requestAnimationFrame(tick) : 0
     }
     const kick = () => {
-      if (!wide.matches) {
-        reset()
+      if (wide.matches === narrow) {
+        if (!narrow) reset()
         return
       }
       measure()
@@ -154,7 +190,7 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
       window.removeEventListener('resize', kick)
       reset()
     }
-  }, [])
+  }, [narrow])
 
   const panels = [
     'left-[-7%] top-[14%] h-[78%] w-[46%] bg-brand',
@@ -194,9 +230,9 @@ export function HeroStage({ children }: { children: React.ReactNode }) {
                 labelRefs.current[i] = el
               }}
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[-2.5rem] left-[-3.5rem] z-10 w-[21rem] rounded-2xl bg-white p-5 opacity-0 shadow-[0_24px_60px_-18px_rgb(32_55_46/0.45)] ring-1 ring-black/5 will-change-transform"
+              className={`pointer-events-none absolute z-10 rounded-2xl bg-white opacity-0 ${narrow ? 'inset-x-2 p-4' : 'bottom-[-2.5rem] left-[-3.5rem] w-[21rem] p-5'} shadow-[0_24px_60px_-18px_rgb(32_55_46/0.45)] ring-1 ring-black/5 will-change-transform`}
             >
-              <ShiftSummary active={writing} />
+              <ShiftSummary active={writing} compact={narrow} />
             </div>
           ) : (
           <div
@@ -231,7 +267,7 @@ const SUMMARY = [
 ]
 const SUMMARY_TEXT = SUMMARY.join('\n')
 
-function ShiftSummary({ active }: { active: boolean }) {
+function ShiftSummary({ active, compact = false }: { active: boolean; compact?: boolean }) {
   const [n, setN] = useState(0)
   useEffect(() => {
     if (!active) {
@@ -258,7 +294,7 @@ function ShiftSummary({ active }: { active: boolean }) {
         <span className="ml-auto text-[11px] text-muted-foreground">Rom 22 · Stol A</span>
       </div>
       <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'Skrevet fra loggen' : 'Skriver fra loggen …'}</p>
-      <p className="mt-3 min-h-[7.5rem] whitespace-pre-line text-sm leading-6">
+      <p className={`whitespace-pre-line ${compact ? 'mt-2 min-h-[5rem] text-[13px] leading-5 sm:min-h-[3.75rem]' : 'mt-3 min-h-[7.5rem] text-sm leading-6'}`}>
         {SUMMARY_TEXT.slice(0, n)}
         {!done && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-brand" />}
       </p>

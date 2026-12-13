@@ -6,6 +6,7 @@ const nav = [
   ['Tid spart', '/#tid'],
   ['Personvern', '/#personvern'],
   ['Pilot', '/#pilot'],
+  ['Last ned', '/smartmat'],
 ]
 
 export function SiteHeader() {

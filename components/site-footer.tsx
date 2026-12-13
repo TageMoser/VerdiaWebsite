@@ -18,6 +18,10 @@ export function SiteFooter() {
           <a href="mailto:hello@verdanmedical.com" className="mt-3 block hover:text-white">
             hello@verdanmedical.com
           </a>
+          <p className="mt-6 font-semibold text-white">For brukere</p>
+          <a href="/smartmat" className="mt-3 block hover:text-white">
+            Last ned programvare og brukerveiledning
+          </a>
         </div>
         <div className="text-sm leading-6">
           <p className="font-semibold text-white">Regulatorisk status</p>

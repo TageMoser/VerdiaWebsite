@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { dicts, type Lang } from '@/lib/i18n'
 
 // Illustrative, simulated seat-pressure demo. No real user data.
 // A 20 x 20 grid matches the mat's 400 measuring points.
@@ -13,10 +14,9 @@ const TICK_MS = 900
 
 type Spot = { x: number; y: number; v: number; r: number }
 
-// Seen from above, front of the seat at the top.
-const POSTURES: { label: string; spots: Spot[] }[] = [
+// Seen from above, front of the seat at the top. Names are in lib/i18n (seat.postures), same order.
+const POSTURES: { spots: Spot[] }[] = [
   {
-    label: 'Sentrert',
     spots: [
       { x: 0.34, y: 0.66, v: 0.95, r: 0.085 },
       { x: 0.66, y: 0.66, v: 0.95, r: 0.085 },
@@ -26,7 +26,6 @@ const POSTURES: { label: string; spots: Spot[] }[] = [
     ],
   },
   {
-    label: 'Lent mot venstre',
     spots: [
       { x: 0.3, y: 0.66, v: 1.05, r: 0.085 },
       { x: 0.62, y: 0.68, v: 0.6, r: 0.075 },
@@ -35,7 +34,6 @@ const POSTURES: { label: string; spots: Spot[] }[] = [
     ],
   },
   {
-    label: 'Lent mot høyre',
     spots: [
       { x: 0.7, y: 0.66, v: 1.05, r: 0.085 },
       { x: 0.38, y: 0.68, v: 0.6, r: 0.075 },
@@ -44,7 +42,6 @@ const POSTURES: { label: string; spots: Spot[] }[] = [
     ],
   },
   {
-    label: 'Fremoverlent',
     spots: [
       { x: 0.36, y: 0.5, v: 0.85, r: 0.085 },
       { x: 0.64, y: 0.5, v: 0.85, r: 0.085 },
@@ -85,10 +82,10 @@ function field(spots: Spot[], px: number, py: number) {
   return Math.min(1, v)
 }
 
-function fmtDuration(min: number) {
+function fmtDuration(min: number, hourUnit: string) {
   const h = Math.floor(min / 60)
   const m = min % 60
-  return h > 0 ? `${h} t ${String(m).padStart(2, '0')} min` : `${m} min`
+  return h > 0 ? `${h} ${hourUnit} ${String(m).padStart(2, '0')} min` : `${m} min`
 }
 
 function fmtClock(min: number) {
@@ -98,16 +95,15 @@ function fmtClock(min: number) {
 }
 
 // `compact` keeps the two-column layout on phones so the whole card fits in a pinned scroll scene.
-export function SeatDemo({ compact = false }: { compact?: boolean }) {
+export function SeatDemo({ lang, compact = false }: { lang: Lang; compact?: boolean }) {
+  const t = dicts[lang].seat
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [clock, setClock] = useState(8 * 60 + 40) // simulated time of day, minutes
   const [since, setSince] = useState(96) // minutes since last repositioning
   const [posture, setPosture] = useState(0)
   const [alertTicks, setAlertTicks] = useState(0)
-  const [log, setLog] = useState<{ time: string; text: string }[]>([
-    { time: '07:04', text: 'Forflytning registrert' },
-    { time: '05:12', text: 'Forflytning registrert' },
-  ])
+  // log entries keep only the time; the text comes from t.logged so it follows the language
+  const [log, setLog] = useState<{ time: string }[]>([{ time: '07:04' }, { time: '05:12' }])
   const fromRef = useRef(POSTURES[0].spots)
   const blendRef = useRef(1)
 
@@ -136,7 +132,7 @@ export function SeatDemo({ compact = false }: { compact?: boolean }) {
     setPosture(next)
     setSince(0)
     setAlertTicks(0)
-    setLog((l) => [{ time: fmtClock(clock), text: 'Forflytning registrert' }, ...l].slice(0, 3))
+    setLog((l) => [{ time: fmtClock(clock) }, ...l].slice(0, 3))
   }, [overdue, alertTicks, posture, clock])
 
   // Draw the pressure map, easing between postures
@@ -186,17 +182,17 @@ export function SeatDemo({ compact = false }: { compact?: boolean }) {
 
   const pct = Math.min(100, (since / INTERVAL_MIN) * 100)
   const status = overdue
-    ? { text: 'Tid for forflytning', cls: 'bg-[#FBE9E5] text-[#B4412F]', bar: 'bg-[#D64E3F]' }
+    ? { text: t.overdue, cls: 'bg-[#FBE9E5] text-[#B4412F]', bar: 'bg-[#D64E3F]' }
     : since >= INTERVAL_MIN * 0.75
-      ? { text: 'Nærmer seg planlagt tid', cls: 'bg-[#FDF3DC] text-[#93650F]', bar: 'bg-[#E7BB52]' }
-      : { text: 'Innenfor planen', cls: 'bg-brand-soft text-brand-strong', bar: 'bg-brand' }
+      ? { text: t.soon, cls: 'bg-[#FDF3DC] text-[#93650F]', bar: 'bg-[#E7BB52]' }
+      : { text: t.ok, cls: 'bg-brand-soft text-brand-strong', bar: 'bg-brand' }
 
   return (
     <div className={`relative rounded-[2rem] bg-white shadow-[0_30px_80px_-30px_rgb(20_40_50/0.35)] ring-1 ring-black/5 sm:p-6 ${compact ? 'p-4' : 'p-5'}`}>
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Rom 22 · Stol A</p>
-          <p className="mt-1 font-semibold">Trykkbilde i setet</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">{t.room}</p>
+          <p className="mt-1 font-semibold">{t.title}</p>
         </div>
         <span className="flex items-center gap-2 rounded-full bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
           <span className="pulse-dot size-2 rounded-full bg-brand" />
@@ -207,43 +203,43 @@ export function SeatDemo({ compact = false }: { compact?: boolean }) {
       <div className={compact ? 'mt-4 grid grid-cols-[1fr_0.95fr] gap-3 sm:mt-5 sm:grid-cols-[1fr_0.9fr] sm:gap-5' : 'mt-5 grid gap-5 sm:grid-cols-[1fr_0.9fr]'}>
         <div>
           <div className="relative mt-5">
-            <canvas ref={canvasRef} data-focus="0" className="aspect-square w-full rounded-2xl bg-background" aria-label={`Simulert trykkbilde, stilling: ${POSTURES[posture].label}`} role="img" />
-            <span className="absolute left-1/2 -top-5 -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/40">Front</span>
+            <canvas ref={canvasRef} data-focus="0" className="aspect-square w-full rounded-2xl bg-background" aria-label={`${t.canvasLabel} ${t.postures[posture]}`} role="img" />
+            <span className="absolute left-1/2 -top-5 -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/40">{t.front}</span>
           </div>
           <div className="mt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
-            <span>Lavt</span>
+            <span>{t.low}</span>
             <span className="h-1.5 flex-1 rounded-full bg-[linear-gradient(90deg,#C8E6D8,#60BA94,#E7BB52,#E58A3A,#D64E3F)]" />
-            <span>Høyt</span>
+            <span>{t.high}</span>
           </div>
         </div>
 
         <div className={`flex flex-col ${compact ? 'gap-2 sm:gap-3' : 'gap-3'}`}>
           <div className={`rounded-2xl bg-background ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
-            <p className="text-xs text-muted-foreground">Tid siden forflytning</p>
-            <p className={`mt-1 font-semibold tabular-nums tracking-tight ${compact ? 'text-xl sm:text-3xl' : 'text-3xl'}`}>{fmtDuration(since)}</p>
+            <p className="text-xs text-muted-foreground">{t.since}</p>
+            <p className={`mt-1 font-semibold tabular-nums tracking-tight ${compact ? 'text-xl sm:text-3xl' : 'text-3xl'}`}>{fmtDuration(since, t.hourUnit)}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/5">
               <div className={`h-full rounded-full transition-all duration-700 ${status.bar}`} style={{ width: `${pct}%` }} />
             </div>
-            <p className={`mt-2 text-[11px] text-muted-foreground ${compact ? 'hidden sm:block' : ''}`}>Plan satt av sykepleier: hver 2. time</p>
+            <p className={`mt-2 text-[11px] text-muted-foreground ${compact ? 'hidden sm:block' : ''}`}>{t.plan}</p>
           </div>
           <div data-focus="1" className={`rounded-2xl font-semibold transition-colors ${compact ? 'px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm' : 'px-4 py-3 text-sm'} ${status.cls}`}>{status.text}</div>
           <div className={`rounded-2xl bg-background p-4 ${compact ? 'hidden sm:block' : ''}`}>
-            <p className="text-xs text-muted-foreground">Stilling nå</p>
-            <p className="mt-1 font-semibold">{POSTURES[posture].label}</p>
+            <p className="text-xs text-muted-foreground">{t.now}</p>
+            <p className="mt-1 font-semibold">{t.postures[posture]}</p>
           </div>
           <div data-focus="2" className={`rounded-2xl border border-dashed border-border ${compact ? 'p-3 sm:p-4' : 'p-4'}`}>
-            <p className="text-xs text-muted-foreground">Logg (automatisk)</p>
+            <p className="text-xs text-muted-foreground">{t.log}</p>
             <ul className={`mt-2 flex flex-col gap-1.5 ${compact ? 'text-xs sm:text-sm' : 'text-sm'}`}>
               {log.map((e, i) => (
                 <li key={`${e.time}-${i}`} className={`justify-between gap-3 ${compact && i > 1 ? 'hidden sm:flex' : 'flex'}`}>
                   <span className="tabular-nums text-muted-foreground">{e.time}</span>
                   {compact ? (
                     <>
-                      <span className="sm:hidden">{e.text.split(' ')[0]}</span>
-                      <span className="hidden sm:inline">{e.text}</span>
+                      <span className="sm:hidden">{t.loggedShort}</span>
+                      <span className="hidden sm:inline">{t.logged}</span>
                     </>
                   ) : (
-                    <span>{e.text}</span>
+                    <span>{t.logged}</span>
                   )}
                 </li>
               ))}
@@ -251,7 +247,7 @@ export function SeatDemo({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
       </div>
-      <p className="mt-4 text-center text-[11px] text-muted-foreground">Illustrasjon med simulerte data</p>
+      <p className="mt-4 text-center text-[11px] text-muted-foreground">{dicts[lang].simulated}</p>
     </div>
   )
 }

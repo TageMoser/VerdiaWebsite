@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Bell, ClipboardCheck, Layers, Sparkles } from 'lucide-react'
+import { dicts, type Lang } from '@/lib/i18n'
 
 // Scroll scene for the hero visual (desktop). The demo card stays in view while
 // the page scrolls from the hero into "Slik virker det":
@@ -21,13 +22,15 @@ const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
 
 // One highlight per step. Rings are measured from the [data-focus] elements inside the demo.
+// Titles and texts come from lib/i18n (stage.focus), in the same order.
 const focus = [
-  { icon: Layers, title: '400 målepunkter', text: 'Trykkbildet i setet', label: 'left-2 lg:left-[-3.5rem]', from: [-60, 0] },
-  { icon: Bell, title: 'Påminnelse', text: 'Etter planen sykepleieren har satt', label: 'right-2 lg:right-[-3rem]', from: [60, 0] },
-  { icon: ClipboardCheck, title: 'Forflytning logget', text: 'Automatisk, med tidspunkt', label: 'right-[-2.5rem]', from: [0, 60] },
+  { icon: Layers, label: 'left-2 lg:left-[-3.5rem]', from: [-60, 0] },
+  { icon: Bell, label: 'right-2 lg:right-[-3rem]', from: [60, 0] },
+  { icon: ClipboardCheck, label: 'right-[-2.5rem]', from: [0, 60] },
 ] as const
 
-export function HeroStage({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
+export function HeroStage({ children, lang, narrow = false }: { children: React.ReactNode; lang: Lang; narrow?: boolean }) {
+  const t = dicts[lang].stage
   const [writing, setWriting] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -217,7 +220,7 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
         {children}
         {focus.map((f, i) => (
           <div
-            key={f.title}
+            key={i}
             ref={(el) => {
               ringRefs.current[i] = el
             }}
@@ -225,21 +228,21 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
             className={`pointer-events-none absolute rounded-2xl opacity-0 shadow-[0_0_0_3px_var(--brand),0_0_0_10px_rgb(62_157_98/0.18)] will-change-transform`}
           />
         ))}
-        {focus.map(({ icon: Icon, title, text, label }, i) =>
+        {focus.map(({ icon: Icon, label }, i) =>
           i === 2 ? (
             <div
-              key={title}
+              key={i}
               ref={(el) => {
                 labelRefs.current[i] = el
               }}
               aria-hidden="true"
               className={`pointer-events-none absolute z-10 rounded-2xl bg-white opacity-0 ${narrow ? 'inset-x-2 p-4' : 'bottom-[-2.5rem] left-[-3.5rem] w-[21rem] p-5'} shadow-[0_24px_60px_-18px_rgb(32_55_46/0.45)] ring-1 ring-black/5 will-change-transform`}
             >
-              <ShiftSummary active={writing} compact={narrow} />
+              <ShiftSummary lang={lang} active={writing} compact={narrow} />
             </div>
           ) : (
           <div
-            key={title}
+            key={i}
             ref={(el) => {
               labelRefs.current[i] = el
             }}
@@ -250,8 +253,8 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
               <Icon className="size-[18px]" />
             </span>
             <span>
-              <span className="block text-sm font-semibold leading-5">{title}</span>
-              <span className="block text-xs text-muted-foreground">{text}</span>
+              <span className="block text-sm font-semibold leading-5">{t.focus[i].title}</span>
+              <span className="block text-xs text-muted-foreground">{t.focus[i].text}</span>
             </span>
           </div>
           ),
@@ -263,14 +266,10 @@ export function HeroStage({ children, narrow = false }: { children: React.ReactN
 
 // The write-up the software produces from the automatic log, typed out while the
 // "Logge" step is in view. Simulated data, like the demo it sits on.
-const SUMMARY = [
-  '4 forflytninger registrert: 05:12, 07:04, 09:10 og 11:15.',
-  'Lengste tid i samme stilling: 2 t 05 min.',
-  'Påminnelse sendt 1 gang, etter planen.',
-]
-const SUMMARY_TEXT = SUMMARY.join('\n')
-
-function ShiftSummary({ active, compact = false }: { active: boolean; compact?: boolean }) {
+// The text itself is in lib/i18n (stage.summary).
+function ShiftSummary({ lang, active, compact = false }: { lang: Lang; active: boolean; compact?: boolean }) {
+  const t = dicts[lang].stage
+  const SUMMARY_TEXT = t.summary.join('\n')
   const [n, setN] = useState(0)
   useEffect(() => {
     if (!active) {
@@ -287,21 +286,21 @@ function ShiftSummary({ active, compact = false }: { active: boolean; compact?: 
       })
     }, 28)
     return () => window.clearInterval(id)
-  }, [active])
+  }, [active, SUMMARY_TEXT])
   const done = n >= SUMMARY_TEXT.length
   return (
     <>
       <div className="flex items-center gap-2">
         <Sparkles className="size-4 text-brand" />
-        <span className="text-sm font-semibold">Vaktoppsummering</span>
-        <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
+        <span className="text-sm font-semibold">{t.summaryTitle}</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">{t.badge}</span>
       </div>
-      <p className="mt-1 text-[11px] text-muted-foreground">{done ? 'AI har oppsummert vakten fra loggen' : 'AI skriver fra loggen …'}</p>
+      <p className="mt-1 text-[11px] text-muted-foreground">{done ? t.written : t.writing}</p>
       <p className={`whitespace-pre-line ${compact ? 'mt-2 min-h-[5rem] text-[13px] leading-5 sm:min-h-[3.75rem]' : 'mt-3 min-h-[7.5rem] text-sm leading-6'}`}>
         {SUMMARY_TEXT.slice(0, n)}
         {!done && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[3px] animate-pulse bg-brand" />}
       </p>
-      <p className="mt-2 text-[10px] text-muted-foreground">Illustrasjon med simulerte data</p>
+      <p className="mt-2 text-[10px] text-muted-foreground">{dicts[lang].simulated}</p>
     </>
   )
 }

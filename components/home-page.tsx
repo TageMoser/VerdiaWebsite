@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ArrowRight, Bell, Moon, Sparkles, ClipboardCheck, HardDrive, Layers, Lock, Network, ShieldCheck, Users } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
@@ -5,89 +6,24 @@ import { SiteFooter } from '@/components/site-footer'
 import { SeatDemo } from '@/components/seat-demo'
 import { Motion } from '@/components/motion'
 import { HeroStage } from '@/components/hero-stage'
+import { alternates, dicts, type Lang } from '@/lib/i18n'
 
-const steps = [
-  {
-    icon: Layers,
-    title: 'Måle',
-    text: '400 målepunkter registrerer trykket i setet kontinuerlig.',
-  },
-  {
-    icon: Bell,
-    title: 'Varsle',
-    text: 'Påminnelse etter planen sykepleieren har satt, i pasientvarslingen dere allerede har.',
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'Logge',
-    text: 'Hver forflytning registreres automatisk, og AI skriver vaktoppsummeringen.',
-  },
-]
+// The landing page, rendered at / (Norwegian) and /en (English). All text is in lib/i18n.
 
-const layers = [
-  ['Toppstoff', 'Pustende tekstil, RoHS'],
-  ['Y-elektroder', '20 ledende baner'],
-  ['Sensorfilm', '0,8–200 kPa'],
-  ['X-elektroder', '400 målepunkter'],
-  ['Bunnstoff', 'Limt eller sydd'],
-]
+const stepIcons = [Layers, Bell, ClipboardCheck]
+const timeIcons = [ClipboardCheck, Moon, Bell]
+const privacyIcons = [HardDrive, Lock, ShieldCheck, Network]
 
-const privacy = [
-  {
-    icon: HardDrive,
-    title: 'Data blir på deres nettverk',
-    text: 'I pilotoppsettet sendes ingenting til skytjenester.',
-  },
-  {
-    icon: Lock,
-    title: 'Minst mulig personopplysninger',
-    text: 'Vi samler bare det som trengs for formålet.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'DPIA og databehandleravtale',
-    text: 'Utarbeides sammen med hver kommune.',
-  },
-  {
-    icon: Network,
-    title: 'Tre oppkoblingsvalg',
-    text: 'Kabel til PC, trådløst i rommet eller én lokal hub.',
-  },
-]
-
-const pilot = [
-  ['Oppstartsdag', 'Montering, oppkobling og avtaler sammen med dere.'],
-  ['Rutinene først', 'Personalet jobber som før mens vi lærer rutinene.'],
-  ['Omtrent en time i uka', 'Kort oppfølging med fagsykepleier.'],
-  ['Felles evaluering', 'Vi måler tidsbruk, dokumentasjon og erfaringer sammen.'],
-]
-
-const faq = [
-  [
-    'Merker brukeren matten?',
-    'Målet er at den ikke skal merkes. Matten er under 5 mm, og komfort følger vi opp i hver pilot.',
-  ],
-  [
-    'Er dette medisinsk utstyr?',
-    'Verdan Medical forbereder CE-merking etter EU MDR. Produktet er under utvikling og brukes i pilotprosjekter. Løsningen stiller ikke diagnose og erstatter ikke faglig vurdering.',
-  ],
-  [
-    'Må vi ta i bruk et nytt system?',
-    'Nei. Varsler og logg skal inn i systemene dere har fra før, for eksempel pasientvarsling via velferdsteknologisk knutepunkt.',
-  ],
-  [
-    'Hvor lagres dataene?',
-    'Lokalt på kommunens eget nettverk. I pilotoppsettet sendes ingenting til skyen.',
-  ],
-  [
-    'Fungerer den i både stol og seng?',
-    'Matten er laget for rullestoler og komfortstoler. En versjon for seng er under utvikling.',
-  ],
-  [
-    'Bruker løsningen AI?',
-    'Ja, til å rapportere fakta. Den beregner ikke risiko, stiller ikke diagnose og tar ingen beslutninger for personalet.',
-  ],
-]
+export function homeMetadata(lang: Lang): Metadata {
+  const { meta, ogLocale } = dicts[lang]
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: alternates(lang, '/'),
+    openGraph: { title: meta.title, description: meta.description, siteName: 'Verdan Medical', images: ['/images/wheelchair-hero.png'], locale: ogLocale, type: 'website' },
+    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description, images: ['/images/wheelchair-hero.png'] },
+  }
+}
 
 function Words({ text, start = 0 }: { text: string; start?: number }) {
   return (
@@ -106,10 +42,14 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
   return <p data-reveal className={`text-sm font-semibold uppercase tracking-[0.2em] ${light ? 'text-[oklch(0.78_0.09_170)]' : 'text-brand'}`}>{children}</p>
 }
 
-export default function Page() {
+export function HomePage({ lang }: { lang: Lang }) {
+  const t = dicts[lang]
+  const steps = t.how.steps.map((st, i) => ({ ...st, icon: stepIcons[i] }))
+  const privacy = t.privacy.items.map((it, i) => ({ ...it, icon: privacyIcons[i] }))
+  const firstWords = t.hero.title1.split(' ').length
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
+      <SiteHeader lang={lang} />
       <Motion />
       <main>
         {/* Hero + how it works: one scroll scene. On desktop the demo on the right stays
@@ -120,31 +60,27 @@ export default function Page() {
           <div className="relative mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-10">
             <div>
               <div className="pb-12 pt-8 lg:h-[var(--hero-h)] lg:pb-0 lg:pt-12">
-                <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>SmartMat · sensormatte for rullestol og seng</p>
+                <p className="intro text-sm font-semibold uppercase tracking-[0.2em] text-brand" style={{ '--d': '0ms' } as React.CSSProperties}>{t.hero.eyebrow}</p>
                 <h1 className="mt-5 max-w-2xl text-[2.35rem] sm:text-5xl font-serif font-normal leading-[1.04] tracking-tight text-balance md:text-6xl xl:text-7xl">
-                  <Words text="Mindre tid på dokumentasjon." start={1} />{' '}
+                  <Words text={t.hero.title1} start={1} />{' '}
                   <span className="block sm:inline">
-                    <Words text="Mer tid til brukerne." start={5} />
+                    <Words text={t.hero.title2} start={1 + firstWords} />
                   </span>
                 </h1>
                 <div className="hidden lg:block">
                 <p className="intro mt-7 max-w-xl text-lg leading-8 text-muted-foreground" style={{ '--d': '650ms' } as React.CSSProperties}>
-                  SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og minner personalet etter planen sykepleieren har satt.
+                  {t.hero.lead}
                 </p>
                 <div className="intro mt-10 flex flex-wrap items-center gap-4" style={{ '--d': '800ms' } as React.CSSProperties}>
                   <a href="#kontakt" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
-                    Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    {t.hero.ctaPilot} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                   <a href="#slik-virker-det" className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background active:scale-[0.97]">
-                    Slik virker det
+                    {t.hero.ctaHow}
                   </a>
                 </div>
                 <dl className="intro mt-12 grid max-w-lg grid-cols-3 gap-3 border-t sm:gap-6 border-black/10 pt-6" style={{ '--d': '950ms' } as React.CSSProperties}>
-                  {[
-                    ['< 5 mm', 'tynn matte'],
-                    ['Stol og seng', 'én oversikt'],
-                    ['Lokalt', 'ingen sky'],
-                  ].map(([v, l]) => (
+                  {t.hero.facts.map(([v, l]) => (
                     <div key={l}>
                       <dt className="sr-only">{l}</dt>
                       <dd className="whitespace-nowrap font-serif text-lg tracking-tight sm:text-2xl">{v}</dd>
@@ -161,15 +97,15 @@ export default function Page() {
                 <div data-track className="relative lg:hidden">
                   <div data-pin className="sticky top-[4.5rem] flex flex-col items-center pt-5">
                     <div data-fit className="w-full max-w-xl">
-                      <HeroStage narrow>
-                        <SeatDemo compact />
+                      <HeroStage lang={lang} narrow>
+                        <SeatDemo lang={lang} compact />
                       </HeroStage>
                     </div>
                     <div data-msteps className="relative mt-6 min-h-36 w-full max-w-xl">
                       {steps.map(({ title, text }, i) => (
                         <article key={title} data-mstep={i} className={`absolute inset-x-0 top-0 will-change-transform ${i ? 'opacity-0' : ''}`}>
                           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-                            Slik virker det <span className="ml-1 tabular-nums text-muted-foreground">0{i + 1}</span>
+                            {t.how.eyebrow} <span className="ml-1 tabular-nums text-muted-foreground">0{i + 1}</span>
                           </p>
                           <h3 className="mt-2 font-serif text-4xl font-normal tracking-tight">{title}</h3>
                           <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
@@ -184,22 +120,18 @@ export default function Page() {
                     so the visual follows straight after the headline. */}
                 <div className="pb-10 pt-6 lg:hidden">
                 <p data-reveal className="max-w-xl text-lg leading-8 text-muted-foreground">
-                  SmartMat er en trykksensor tynnere enn 5 mm som legges oppå puten i rullestolen eller madrassen i sengen. Den logger hver forflytning automatisk og minner personalet etter planen sykepleieren har satt.
+                  {t.hero.lead}
                 </p>
                 <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
                   <a href="#kontakt" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white transition hover:bg-brand-strong active:scale-[0.97]">
-                    Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    {t.hero.ctaPilot} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                   <a href="#slik-virker-det" className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3.5 font-medium text-foreground ring-1 ring-black/10 transition hover:bg-background active:scale-[0.97]">
-                    Slik virker det
+                    {t.hero.ctaHow}
                   </a>
                 </div>
                 <dl data-reveal className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t sm:gap-6 border-black/10 pt-6">
-                  {[
-                    ['< 5 mm', 'tynn matte'],
-                    ['Stol og seng', 'én oversikt'],
-                    ['Lokalt', 'ingen sky'],
-                  ].map(([v, l]) => (
+                  {t.hero.facts.map(([v, l]) => (
                     <div key={l}>
                       <dt className="sr-only">{l}</dt>
                       <dd className="whitespace-nowrap font-serif text-lg tracking-tight sm:text-2xl">{v}</dd>
@@ -209,10 +141,10 @@ export default function Page() {
                 </dl>
                 </div>
                 <div className="hidden lg:block">
-                <Eyebrow>Slik virker det</Eyebrow>
-                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Tre oppgaver, gjort i bakgrunnen</h2>
+                <Eyebrow>{t.how.eyebrow}</Eyebrow>
+                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.how.title}</h2>
                 <p data-reveal className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
-                  Personalet har ansvaret. Matten holder oversikten.
+                  {t.how.lead}
                 </p>
                 <div className="mt-12 grid gap-6 lg:mt-10 lg:block">
                   {steps.map(({ icon: Icon, title, text }, i) => (
@@ -235,8 +167,8 @@ export default function Page() {
             <div className="hidden lg:block">
               <div className="sticky top-24 pb-16 pt-14">
                 <div className="intro intro-scale w-full" style={{ '--d': '400ms' } as React.CSSProperties}>
-                  <HeroStage>
-                    <SeatDemo />
+                  <HeroStage lang={lang}>
+                    <SeatDemo lang={lang} />
                   </HeroStage>
                 </div>
               </div>
@@ -248,13 +180,13 @@ export default function Page() {
         <section id="produkt" className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
             <div>
-              <Eyebrow>Produktet</Eyebrow>
-              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">En tekstilsensor i fem lag, i stolen og i sengen</h2>
+              <Eyebrow>{t.product.eyebrow}</Eyebrow>
+              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.product.title}</h2>
               <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-                Legges oppå rullestolputen, komfortstolen eller madrassen dere allerede har.
+                {t.product.lead}
               </p>
               <ol data-stagger className="mt-10 hidden divide-y divide-black/10 border-y border-black/10 sm:block">
-                {layers.map(([title, d], i) => (
+                {t.product.layers.map(([title, d], i) => (
                   <li key={title} className="flex items-baseline gap-5 py-4">
                     <span className="w-6 text-sm font-semibold tabular-nums text-brand">{i + 1}</span>
                     <span className="flex-1 font-semibold">{title}</span>
@@ -263,14 +195,14 @@ export default function Page() {
                 ))}
               </ol>
               <div data-stagger className="mt-6 flex flex-wrap gap-2 text-sm sm:mt-8 sm:gap-3">
-                {['Montert høyde under 5 mm', 'Rullestol, komfortstol og seng', 'Selvtest varsler ved sensorfeil'].map((t) => (
+                {t.product.chips.map((t) => (
                   <span key={t} className="rounded-full bg-white px-4 py-2 font-medium ring-1 ring-black/5">
                     {t}
                   </span>
                 ))}
               </div>
             </div>
-            <Image data-reveal src="/images/layers-iso.png" alt="Eksplodert visning av sensormattens fem lag ved siden av en rullestol" width={1650} height={1123} className="float-slow h-auto w-full" />
+            <Image data-reveal src="/images/layers-iso.png" alt={t.product.imageAlt} width={1650} height={1123} className="float-slow h-auto w-full" />
           </div>
         </section>
 
@@ -278,31 +210,27 @@ export default function Page() {
         <section id="ai" className="border-y border-black/5 bg-white">
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:px-10 lg:py-24">
             <div>
-              <Eyebrow>AI som rapporterer fakta</Eyebrow>
-              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Programvaren gjør registreringen, personalet tar beslutningene</h2>
+              <Eyebrow>{t.ai.eyebrow}</Eyebrow>
+              <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.ai.title}</h2>
               <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-                Programvaren kjenner igjen stillingsendringer og forflytninger og oppsummerer vakten. Den beregner ikke risiko og stiller ingen diagnose.
+                {t.ai.lead}
               </p>
             </div>
             <div data-reveal className="rounded-[2rem] bg-background p-5 ring-1 ring-black/5 sm:p-7">
               <div className="flex items-center gap-2 sm:gap-3">
                 <Sparkles className="size-5 shrink-0 text-brand" />
-                <p className="font-semibold">Vaktoppsummering, natt</p>
-                <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Skrevet av AI</span>
+                <p className="font-semibold">{t.ai.cardTitle}</p>
+                <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">{t.ai.badge}</span>
               </div>
               <ul data-stagger className="mt-5 flex flex-col gap-3 text-sm leading-6">
-                {[
-                  ['Rom 14', '3 forflytninger registrert. Lengste tid i samme stilling: 2 t 10 min.'],
-                  ['Rom 09', 'Endret stilling selv 4 ganger mellom 23:00 og 05:00.'],
-                  ['Rom 22', 'Ingen bruker i sengen mellom 02:40 og 03:05.'],
-                ].map(([r, t]) => (
+                {t.ai.rows.map(([r, t]) => (
                   <li key={r} className="lift flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-black/5">
                     <span className="w-16 shrink-0 font-semibold">{r}</span>
                     <span className="text-muted-foreground">{t}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-center text-[11px] text-muted-foreground">Illustrasjon med simulerte data</p>
+              <p className="mt-4 text-center text-[11px] text-muted-foreground">{t.simulated}</p>
             </div>
           </div>
         </section>
@@ -310,26 +238,22 @@ export default function Page() {
         {/* Time saved */}
         <section id="tid" className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
           <div className="max-w-2xl">
-            <Eyebrow>Hva dere sparer</Eyebrow>
-            <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Bygget for å gi personalet tid tilbake</h2>
+            <Eyebrow>{t.time.eyebrow}</Eyebrow>
+            <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.time.title}</h2>
             <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-              Matten tar seg av registreringen. Hvor mye tid det sparer, måler vi i pilotene.
+              {t.time.lead}
             </p>
           </div>
           <div data-stagger className="mt-8 flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mb-0 md:mt-14 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0">
-            {[
-              [ClipboardCheck, 'Dokumentasjon uten ekstra klikk', 'Ingen snuskjema å fylle ut i etterkant.'],
-              [Moon, 'Bedre grunnlag om natten', 'Med sengeversjonen ser nattevakten om brukeren har endret stilling selv.'],
-              [Bell, 'Ett system å følge med på', 'Påminnelser i pasientvarslingen, ikke i en ny app.'],
-            ].map(([Icon, t, d]) => {
-              const I = Icon as typeof Bell
+            {t.time.cards.map(([title, d], i) => {
+              const I = timeIcons[i]
               return (
-                <article key={t as string} className="lift w-[80%] shrink-0 snap-start rounded-3xl bg-white p-6 ring-1 ring-black/5 md:w-auto md:p-8">
+                <article key={title} className="lift w-[80%] shrink-0 snap-start rounded-3xl bg-white p-6 ring-1 ring-black/5 md:w-auto md:p-8">
                   <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-strong">
                     <I className="size-6" />
                   </span>
-                  <h3 className="mt-5 text-xl font-medium tracking-tight md:mt-8">{t as string}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{d as string}</p>
+                  <h3 className="mt-5 text-xl font-medium tracking-tight md:mt-8">{title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{d}</p>
                 </article>
               )
             })}
@@ -342,10 +266,10 @@ export default function Page() {
           <div className="relative mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
             <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
               <div>
-                <Eyebrow light>Personvern og datasikkerhet</Eyebrow>
-                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Dataene forlater ikke deres nettverk</h2>
+                <Eyebrow light>{t.privacy.eyebrow}</Eyebrow>
+                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.privacy.title}</h2>
                 <p data-reveal className="mt-5 text-lg leading-8 text-white/70">
-                  Personvern er en del av designet, ikke et tillegg.
+                  {t.privacy.lead}
                 </p>
               </div>
               <div data-stagger className="flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0">
@@ -366,17 +290,17 @@ export default function Page() {
           <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
             <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
               <div>
-                <Eyebrow>Pilot</Eyebrow>
-                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Liten innsats for avdelingen</h2>
+                <Eyebrow>{t.pilot.eyebrow}</Eyebrow>
+                <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.pilot.title}</h2>
                 <p data-reveal className="mt-5 text-lg leading-8 text-muted-foreground">
-                  Vi starter med noen få brukere. Fagsykepleier og pleiere er med fra første dag.
+                  {t.pilot.lead}
                 </p>
                 <p className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
-                  <Users className="size-5 text-brand" /> I dialog med kommuner og sykehus i Midt-Norge og Innlandet
+                  <Users className="size-5 text-brand" /> {t.pilot.dialog}
                 </p>
               </div>
               <ol data-stagger className="relative flex snap-x snap-mandatory scroll-pl-6 gap-4 overflow-x-auto -mx-6 px-6 pt-1 pb-14 -mb-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-0 sm:grid sm:gap-4 sm:overflow-visible sm:p-0">
-                {pilot.map(([t, d], i) => (
+                {t.pilot.steps.map(([t, d], i) => (
                   <li key={t} className="lift flex w-[80%] shrink-0 snap-start gap-4 rounded-3xl bg-background p-5 ring-1 ring-black/5 sm:w-auto sm:gap-6 sm:p-6">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{i + 1}</span>
                     <div>
@@ -393,11 +317,11 @@ export default function Page() {
         {/* FAQ */}
         <section id="sporsmal" className="mx-auto max-w-4xl px-6 py-12 lg:px-10 lg:py-20">
           <div className="text-center">
-            <Eyebrow>Spørsmål</Eyebrow>
-            <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight md:text-5xl">Det vi ofte blir spurt om</h2>
+            <Eyebrow>{t.faq.eyebrow}</Eyebrow>
+            <h2 data-reveal className="mt-4 text-3xl font-serif font-normal tracking-tight md:text-5xl">{t.faq.title}</h2>
           </div>
           <div data-stagger className="mt-8 divide-y divide-black/10 border-y border-black/10">
-            {faq.map(([q, a]) => (
+            {t.faq.items.map(([q, a]) => (
               <details key={q} className="group py-6 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
                   {q}
@@ -415,12 +339,12 @@ export default function Page() {
             <div className="sensor-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)]" />
             <div className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <h2 data-reveal className="text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">Vil dere teste det på egen avdeling?</h2>
-                <p data-reveal className="mt-4 text-lg text-white/80">Ta kontakt, så sender vi konseptet og setter opp et møte med dere, IT-ansvarlig og personvernombud.</p>
+                <h2 data-reveal className="text-3xl font-serif font-normal tracking-tight text-balance md:text-5xl">{t.contact.title}</h2>
+                <p data-reveal className="mt-4 text-lg text-white/80">{t.contact.lead}</p>
               </div>
               <div className="flex flex-col gap-3">
-                <a href="mailto:hello@verdanmedical.com?subject=Pilot%20med%20Verdan%20Medical" className="group inline-flex active:scale-[0.97] items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-brand-strong transition hover:bg-white/90">
-                  Bli med i en pilot <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <a href={`mailto:hello@verdanmedical.com?subject=${encodeURIComponent(t.contact.mailSubject)}`} className="group inline-flex active:scale-[0.97] items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-brand-strong transition hover:bg-white/90">
+                  {t.hero.ctaPilot} <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a href="mailto:hello@verdanmedical.com" className="text-center text-sm text-white/80 underline underline-offset-4 hover:text-white">
                   hello@verdanmedical.com
@@ -430,7 +354,7 @@ export default function Page() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter lang={lang} />
     </div>
   )
 }
